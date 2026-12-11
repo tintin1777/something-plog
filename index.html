@@ -1537,23 +1537,30 @@
     </div>
     <div class="modal-body">
       <div class="card-muted">
-        <div style="font-weight:700;font-size:13px;margin-bottom:4px;">📦 大容量安全备份（JSON）</div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:4px;">📦 智能 .zip 备份（500 张 / 120 MB 双保险分卷）</div>
         <div style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;">
-          照片多了之后，建议使用「增量备份」或「每 80 张分卷导出」，防止手机浏览器内存溢出。
+          直接打包为含「文字索引 + 原图」的 .zip 压缩包，不膨胀不卡顿；超过 500 张或 120 MB 自动按极简步进分卷。
         </div>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button id="btn-export-inc" class="btn btn-cream btn-sm">⚡ 增量备份（仅新增/修改）</button>
-          <button id="btn-export-chunk" class="btn btn-soft btn-sm">📚 分卷导出（每 80 张一包）</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <button id="btn-export-inc" class="btn btn-cream btn-sm">⚡ 增量备份 (.zip)</button>
+          <select id="backup-year-select" class="select" style="width:auto;padding:5px 10px;font-size:12px;">
+            <option value="all">全部年份</option>
+          </select>
+          <button id="btn-export-chunk" class="btn btn-soft btn-sm">📦 全量备份 (.zip)</button>
+        </div>
+        <div id="zip-stepper" style="display:none;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--bg-card);border:1px solid var(--cream-mist);align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span id="zip-stepper-info" style="font-size:12px;font-weight:700;color:var(--cream-deep);"></span>
+          <button id="btn-zip-step-next" class="btn btn-cream btn-sm">⬇ 下载第 1 卷</button>
         </div>
         <div id="backup-status-text" style="font-size:11px;color:var(--ink-soft);margin-top:8px;"></div>
       </div>
 
       <div class="card-muted">
-        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">📥 从备份文件恢复（JSON）</div>
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">📥 一键恢复备份（支持多选 .zip / 兼容旧 .json）</div>
         <label for="import-json-input" class="upload-zone" style="padding:14px;">
-          <span>📂 选择 .json 备份文件恢复手账数据</span>
+          <span>📂 选择 .zip 压缩包或 .json 备份文件（不用解压、可一次多选）</span>
         </label>
-        <input id="import-json-input" class="sr-file-input" type="file" accept=".json,application/json,text/plain" />
+        <input id="import-json-input" class="sr-file-input" type="file" accept=".zip,.json,application/zip,application/json,text/plain" multiple />
       </div>
 
       <div class="card-muted">
@@ -2928,7 +2935,148 @@ function renderLab() {
   renderPostcardCanvas();
 }
 
-/* ---------- Backup, Incremental, Chunked Export & Lightweight Archive ---------- */
+/* ---------- Pure-JS Store ZIP + Dual-Threshold (500 / 120MB) Backup ---------- */
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function createZipBlob(entries) {
+  const enc = new TextEncoder();
+  const localParts = [];
+  const centralParts = [];
+  let offset = 0;
+
+  for (const ent of entries) {
+    const nameBytes = enc.encode(ent.name);
+    const data = ent.data instanceof Uint8Array ? ent.data : enc.encode(String(ent.data || ''));
+    const crc = crc32(data);
+
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034B50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, 0, true);
+    lv.setUint16(12, 0, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, data.length, true);
+    lv.setUint32(22, data.length, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    lh.set(nameBytes, 30);
+    localParts.push(lh, data);
+
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014B50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, 0, true);
+    cv.setUint16(14, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    centralParts.push(ch);
+
+    offset += lh.length + data.length;
+  }
+
+  let cdSize = 0;
+  centralParts.forEach((p) => { cdSize += p.length; });
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054B50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+}
+
+async function readZipEntries(arrayBuffer) {
+  const view = new DataView(arrayBuffer);
+  const u8 = new Uint8Array(arrayBuffer);
+  let eocdPos = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) {
+    if (view.getUint32(i, true) === 0x06054B50) { eocdPos = i; break; }
+  }
+  if (eocdPos < 0) throw new Error('无效的 ZIP 文件');
+  const cdCount = view.getUint16(eocdPos + 10, true);
+  let cdPos = view.getUint32(eocdPos + 16, true);
+  const dec = new TextDecoder('utf-8');
+  const out = new Map();
+
+  for (let i = 0; i < cdCount; i++) {
+    if (view.getUint32(cdPos, true) !== 0x02014B50) break;
+    const method = view.getUint16(cdPos + 10, true);
+    const compSize = view.getUint32(cdPos + 20, true);
+    const nameLen = view.getUint16(cdPos + 28, true);
+    const extraLen = view.getUint16(cdPos + 30, true);
+    const commentLen = view.getUint16(cdPos + 32, true);
+    const localOff = view.getUint32(cdPos + 42, true);
+    const name = dec.decode(u8.subarray(cdPos + 46, cdPos + 46 + nameLen));
+    cdPos += 46 + nameLen + extraLen + commentLen;
+
+    const lNameLen = view.getUint16(localOff + 26, true);
+    const lExtraLen = view.getUint16(localOff + 28, true);
+    const dataStart = localOff + 30 + lNameLen + lExtraLen;
+    const rawSlice = u8.subarray(dataStart, dataStart + compSize);
+    if (method === 0) {
+      out.set(name, rawSlice);
+    } else if (method === 8 && typeof DecompressionStream !== 'undefined') {
+      const ds = new DecompressionStream('deflate-raw');
+      const buf = await new Response(new Blob([rawSlice]).stream().pipeThrough(ds)).arrayBuffer();
+      out.set(name, new Uint8Array(buf));
+    }
+  }
+  return out;
+}
+
+function dataUrlToBytes(dataUrl) {
+  if (!dataUrl || !dataUrl.includes(',')) return new Uint8Array(0);
+  const bin = atob(dataUrl.split(',')[1]);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+
+function bytesToDataUrl(u8, mime = 'image/jpeg') {
+  if (!u8 || !u8.length) return '';
+  let bin = '';
+  const CHUNK = 0x8000;
+  for (let i = 0; i < u8.length; i += CHUNK) {
+    bin += String.fromCharCode(...u8.subarray(i, i + CHUNK));
+  }
+  return `data:${mime};base64,${btoa(bin)}`;
+}
+
 function downloadBlob(blob, filename) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -2942,64 +3090,177 @@ function downloadBlob(blob, filename) {
   }, 1500);
 }
 
-async function buildPayloadForItems(items) {
-  const out = [];
-  for (const m of items) {
-    const img = await dbGetImage(m.id);
-    out.push({ meta: m, image: img });
-  }
-  return { app: 'everyday-plog', version: 1, exportedAt: Date.now(), items: out };
+const MAX_VOL_COUNT = 500;
+const MAX_VOL_BYTES = 120 * 1024 * 1024;
+let pendingZipVolumes = [];
+let pendingZipPrefix = '';
+let pendingZipIdx = 0;
+
+function refreshBackupYearOptions() {
+  const sel = $('backup-year-select');
+  if (!sel) return;
+  const years = [...new Set(allMeta.map((x) => (x.date || '').slice(0, 4)).filter((y) => /^\d{4}$/.test(y)))].sort().reverse();
+  const cur = sel.value;
+  sel.innerHTML = `<option value="all">全部年份 (${allMeta.length}张)</option>`;
+  years.forEach((y) => {
+    const cnt = allMeta.filter((x) => (x.date || '').startsWith(y)).length;
+    const o = document.createElement('option');
+    o.value = y;
+    o.textContent = `${y} 年 (${cnt}张)`;
+    sel.appendChild(o);
+  });
+  if ([...sel.options].some((o) => o.value === cur)) sel.value = cur;
 }
+
+async function planZipVolumes(items) {
+  const vols = [];
+  let cur = [];
+  let curBytes = 0;
+  for (let i = 0; i < items.length; i++) {
+    const m = items[i];
+    const rec = await dbGetImage(m.id);
+    const estBytes = ((rec?.full?.length || 0) + (rec?.thumb?.length || 0)) * 0.75 + 512;
+    if (cur.length >= MAX_VOL_COUNT || (cur.length > 0 && curBytes + estBytes > MAX_VOL_BYTES)) {
+      vols.push(cur);
+      cur = [];
+      curBytes = 0;
+    }
+    cur.push(m);
+    curBytes += estBytes;
+  }
+  if (cur.length) vols.push(cur);
+  return vols;
+}
+
+async function exportSingleZipVolume(items, filename) {
+  const entries = [];
+  const metaList = [];
+  for (let i = 0; i < items.length; i++) {
+    const m = items[i];
+    metaList.push(m);
+    const rec = await dbGetImage(m.id);
+    if (rec?.full) entries.push({ name: `images/${m.id}.jpg`, data: dataUrlToBytes(rec.full) });
+    if (rec?.thumb && rec.thumb !== rec.full) entries.push({ name: `thumbs/${m.id}.jpg`, data: dataUrlToBytes(rec.thumb) });
+  }
+  entries.unshift({
+    name: 'meta.json',
+    data: JSON.stringify({ app: 'everyday-plog', version: 2, exportedAt: Date.now(), items: metaList }),
+  });
+  const blob = createZipBlob(entries);
+  downloadBlob(blob, filename);
+}
+
+function updateZipStepperUi() {
+  const box = $('zip-stepper');
+  if (!pendingZipVolumes.length || pendingZipIdx >= pendingZipVolumes.length) {
+    box.style.display = 'none';
+    return;
+  }
+  box.style.display = 'flex';
+  const total = pendingZipVolumes.length;
+  const curVol = pendingZipVolumes[pendingZipIdx];
+  $('zip-stepper-info').textContent = `已自动切分为 ${total} 卷 · 当前第 ${pendingZipIdx + 1}/${total} 卷（${curVol.length} 张）`;
+  $('btn-zip-step-next').textContent = `⬇ 下载第 ${pendingZipIdx + 1} 卷`;
+}
+
+async function startZipExport(items, prefix) {
+  if (!items.length) { showToast('没有可导出的照片'); return; }
+  $('backup-status-text').textContent = '正在计算分卷…';
+  const vols = await planZipVolumes(items);
+  if (vols.length === 1) {
+    $('zip-stepper').style.display = 'none';
+    await exportSingleZipVolume(vols[0], `${prefix}-${getTodayStr()}.zip`);
+    localStorage.setItem('everyday_last_backup_ts', String(Date.now()));
+    $('backup-status-text').textContent = `已完成 .zip 备份（${vols[0].length} 张）`;
+    showToast(`已导出 ${vols[0].length} 张 .zip 备份 📦`);
+  } else {
+    pendingZipVolumes = vols;
+    pendingZipPrefix = prefix;
+    pendingZipIdx = 0;
+    updateZipStepperUi();
+    $('backup-status-text').textContent = `共 ${items.length} 张，按 500 张/120MB 上限切分为 ${vols.length} 卷，请依次点击下载。`;
+  }
+}
+
+$('btn-zip-step-next').addEventListener('click', async () => {
+  if (pendingZipIdx >= pendingZipVolumes.length) return;
+  const btn = $('btn-zip-step-next');
+  btn.disabled = true;
+  btn.textContent = '打包中…';
+  try {
+    const slice = pendingZipVolumes[pendingZipIdx];
+    const total = pendingZipVolumes.length;
+    await exportSingleZipVolume(slice, `${pendingZipPrefix}-part${pendingZipIdx + 1}of${total}-${getTodayStr()}.zip`);
+    pendingZipIdx++;
+    if (pendingZipIdx >= total) {
+      localStorage.setItem('everyday_last_backup_ts', String(Date.now()));
+      $('backup-status-text').textContent = `全部 ${total} 卷 .zip 备份下载完成！`;
+      showToast('全部分卷下载完成 🎉');
+    }
+    updateZipStepperUi();
+  } finally {
+    btn.disabled = false;
+  }
+});
 
 $('btn-export-inc').addEventListener('click', async () => {
   const lastSync = Number(localStorage.getItem('everyday_last_backup_ts') || '0');
   const changed = allMeta.filter((x) => (x.updatedAt || x.createdAt || 0) > lastSync);
   if (!changed.length) { showToast('自上次备份以来没有新增或修改的照片'); return; }
-  const payload = await buildPayloadForItems(changed);
-  downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), `everyday-inc-${getTodayStr()}.json`);
-  localStorage.setItem('everyday_last_backup_ts', String(Date.now()));
-  $('backup-status-text').textContent = `刚刚完成增量备份（${changed.length} 张）`;
-  showToast(`已导出 ${changed.length} 张增量备份 ⚡`);
+  await startZipExport(changed, 'everyday-inc');
 });
 
 $('btn-export-chunk').addEventListener('click', async () => {
-  if (!allMeta.length) { showToast('暂无可导出的数据'); return; }
-  const CHUNK = 80;
-  const totalParts = Math.ceil(allMeta.length / CHUNK);
-  for (let p = 0; p < totalParts; p++) {
-    const slice = allMeta.slice(p * CHUNK, (p + 1) * CHUNK);
-    const payload = await buildPayloadForItems(slice);
-    downloadBlob(
-      new Blob([JSON.stringify(payload)], { type: 'application/json' }),
-      `everyday-part${p + 1}of${totalParts}-${getTodayStr()}.json`
-    );
-    await new Promise((r) => setTimeout(r, 400));
-  }
-  localStorage.setItem('everyday_last_backup_ts', String(Date.now()));
-  showToast(`已分 ${totalParts} 卷导出全部 ${allMeta.length} 张手账 📚`);
+  const yr = $('backup-year-select')?.value || 'all';
+  const target = yr === 'all' ? allMeta : allMeta.filter((x) => (x.date || '').startsWith(yr));
+  await startZipExport(target, yr === 'all' ? 'everyday-full' : `everyday-${yr}`);
 });
 
 $('import-json-input').addEventListener('change', async (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
+  const files = Array.from(e.target.files || []);
+  if (!files.length) return;
+  let totalCount = 0;
   try {
-    const text = await file.text();
-    const data = JSON.parse(text);
-    const list = Array.isArray(data.items) ? data.items : [];
-    let count = 0;
-    for (const row of list) {
-      if (!row?.meta?.id) continue;
-      await dbPutMeta(row.meta);
-      if (row.image) await dbPutImage(row.image);
-      const idx = allMeta.findIndex((x) => x.id === row.meta.id);
-      if (idx >= 0) allMeta[idx] = row.meta;
-      else allMeta.push(row.meta);
-      count++;
+    for (const file of files) {
+      if (file.name.toLowerCase().endsWith('.zip')) {
+        const buf = await file.arrayBuffer();
+        const entries = await readZipEntries(buf);
+        const metaBytes = entries.get('meta.json');
+        if (!metaBytes) continue;
+        const parsed = JSON.parse(new TextDecoder('utf-8').decode(metaBytes));
+        const list = Array.isArray(parsed.items) ? parsed.items : [];
+        for (const m of list) {
+          if (!m?.id) continue;
+          await dbPutMeta(m);
+          const fBytes = entries.get(`images/${m.id}.jpg`);
+          const tBytes = entries.get(`thumbs/${m.id}.jpg`);
+          const fullUrl = fBytes ? bytesToDataUrl(fBytes) : '';
+          const thumbUrl = tBytes ? bytesToDataUrl(tBytes) : fullUrl;
+          if (fullUrl || thumbUrl) await dbPutImage({ id: m.id, full: fullUrl || thumbUrl, thumb: thumbUrl || fullUrl });
+          const idx = allMeta.findIndex((x) => x.id === m.id);
+          if (idx >= 0) allMeta[idx] = m;
+          else allMeta.push(m);
+          totalCount++;
+        }
+      } else {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        const list = Array.isArray(data.items) ? data.items : [];
+        for (const row of list) {
+          if (!row?.meta?.id) continue;
+          await dbPutMeta(row.meta);
+          if (row.image) await dbPutImage(row.image);
+          const idx = allMeta.findIndex((x) => x.id === row.meta.id);
+          if (idx >= 0) allMeta[idx] = row.meta;
+          else allMeta.push(row.meta);
+          totalCount++;
+        }
+      }
     }
-    showToast(`成功恢复 ${count} 条手账记录 🎉`);
+    showToast(`成功恢复 ${totalCount} 条手账记录 🎉`);
     refreshAll();
   } catch {
-    showToast('JSON 备份文件格式无效');
+    showToast('备份文件格式无效或已损坏');
   } finally {
     e.target.value = '';
   }
@@ -3135,7 +3396,7 @@ document.addEventListener('click', (e) => {
 });
 
 $('fab-upload').addEventListener('click', () => { fabMenu.classList.remove('open'); openUploadModal(); });
-$('fab-backup').addEventListener('click', () => { fabMenu.classList.remove('open'); openModal('modal-backup'); });
+$('fab-backup').addEventListener('click', () => { fabMenu.classList.remove('open'); refreshBackupYearOptions(); openModal('modal-backup'); });
 $('fab-lock').addEventListener('click', () => { fabMenu.classList.remove('open'); openModal('modal-pin'); });
 
 /* ---------- Toolbar Events ---------- */
