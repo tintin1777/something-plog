@@ -1,0 +1,3191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="每一日手账" />
+<meta name="theme-color" content="#fcfaf5" />
+<title>每一日手账 · Everyday Plog</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAGyElEQVR4nO3cT28UdRzH8d/UlhpKrGCCiXDSRIJ/j95qOPkA7EkPJh44GeMD8KYPwBhPHExM0BM+AE8Gbh5BLcEED1owYOx2EQpU3fUA005nZ3Z3dmfm953P9/1KmjTLhv115t3vzsxuN/n3wfYwACIWh0N6ho6F2AsA6kTQkELQkELQkELQkELQkELQkELQkELQkELQkLIYAi99QwcTGlIIGlIIGlIIGlIIGlIWucgBJUxoSCFoSCFoSCFoSOGlb0hhQkMKQUPKIgccUMKEhhSChhSChhSChhSChhSChhSChhRe+oYUJjSk8BcrkMKEhpTF2AtQ9+tXX47c9vx770dYiQ9M6AYVxTzudsyPoBsyKVqibgZBN2DaWIm6fmaD3rh4/vrGxfPXY68D3WI2aGAWBA0pHXjp2/r6DlpaXql4/8Phn4f3GlqNP0zoGqUxnzr7wVT3T+9X9ZcA5Qi6BkvLKyNRToo6/+9F/weqS3bv/Rn1OX3j4teVr2S89Oa7LzSxlllMivDauS9GbpsUO4cgs+Ol74ZNe/jRNekgsjRcQjAQdNkGsbrBspo6RFhaXmFKz4hjaEgx/8lJVtd3qOETuKXllbDbgSltbf8woSHF/l+sWF9fk4z87FcvlV+Jupq7SnV6Le45T/STwjKxNwy6KXl497aROdAth5480vhj7D642/hjzOrqpW+uhxDC6bV3TA0ejqFn1HRslmO2jKAhxewxtEXfn/t45La3Pvys9sf57vOPRm47c/bT2h9HEUGPURRwLPm1xA7c2rFzipPCnFkirnNKF03nSWLHbQlBh/om8TxhzxJyEe9xuz8prPOwYtYo64o5BFuHSTG4ndBt7PhxE7vOiMt4nNYug/Y0xbxF7f6QA1rcBe1pOofg7+ftwMcYYH5+9rG7CQ1t7oI+c/aT2Etolbef113Q0LYQhiF4+1pbX69n6xm3tr4efVu3/ZU8/PuWnzOGx/7rXd77/tKFCxFX0ozsL+wTR1+PuJL2ccghxsuzTxmCFuI95hAIGmLMf9AM5uNt/7r7i5VB5oSwqrKn9DpPLPOPMe//PehdDguOTgx56bsGa+vrpeFN+rd2+NnHHENDCkEbN+0U5wrHIwTdAZNiJeZ9BN0RZdES80GurnIMeldGbht30pa/X2yzrmHQuxIWjr5W82psYkIHntKVEPRjPKVrcHXIMQnxdh8TGlIIGlIWwnAYPHwVXeGoU9XDlbYPbwa9K9H3QRtfTOga8apefARdMy4BxpU8uPOHi7diDbZ/jL2E6BaefjX2EhrHhIYUgoYUF0FzuPGIh+3gImj4QdCQQtCQQtCQwl99u6O9v+Un9GD7p9hLMEV9e/DJSQ4p73P5CQ1fCBpSCBpSCBpSkvv9m7LnCMO+9hn9PJLVV2IvoRFMaEghaEghaEjhpW+3NPc7ExpSZIMe9n+OvQTTVLePbNDwiaAhhaAhhY/TndHuzp3GH+PQ4acafww1BF2ijWDnXQPBj0ru92/IXZCscgZvIdy6VQk9WX25wZW0z92EVgw4L/8zeprkboL2EHKZ9Gf3ELZ80J5DzvMQtux7OQi53MGwtfa/5HVoYp6O4nZK7m9vdv5X9K9bm3vfHxlujrknitxNTu59/8yzJ8fc077OHkNnI0Z9stu1i3F36oNmtkoiPvHiG/30+/61zdXWFiQiu/1u/PLD3vbLxn2sI3EnOx045CgKObsT8vrXviXqKa2eert0O2bjTlkP23TQ+ZDHRZxH1JONizkvH7fVsM0GnY25Ssh5hD2qSsh52bAtRm0u6LpCziPs+ULOsxq2qaCbijnLY9h1hpxlMWqTQTcVcxHFwJsKuEgataGgfzcR9NatGyGEdmMepwuhtxnuOPtRn4i9lO6+sNK0SbG0EbyVYLuEoGdEbDaZeXNS+nRVdDEfdlk63AjBUNBZRN0NFveTqaCzv+UWNxb2HbxkZ2M6h2DoKkdeetUjBDtXPmA35JTZoEM4GHUIhB3T6Hs57MUcgvGgU/mwQyDuNhS/285myKlkp2c/6NTW7dGwQyDuOpWduxw7bjvkVKeCziqLOwQCr2LcyXdXIs5Kdnq/dTLorK3bNyfeh8inu3J07PhzbSylMRJBF5km8pRS7FUud3Y93iKyQRepEnmZGPHXcU1eMd4iroIuU0foVngJtwxBVxQjfu+RVkHQkGLqvRzAvAgaUjr1yUnAJExoSCFoSJH9wHP4xISGFIKGFIKGFIKGlEXOCaGECQ0pBA0pBA0pBA0pBA0pvPQNKUxoSCFoSCFoSCFoSCFoSCFoSCFoSCFoSCFoSCFoSCFoSPkfYbKpv2V+SmYAAAAASUVORK5CYII=" />
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+<style>
+  :root {
+    --bg: #fcfaf5;
+    --bg-card: #ffffff;
+    --bg-muted: #f3eee4;
+    --bg-soft: #faf7f0;
+    --cream: #d5b892;
+    --cream-deep: #a9865c;
+    --cream-soft: #f7f0e2;
+    --cream-mist: #ece0cb;
+    --caramel: #8c6a4a;
+    --ink: #4c433a;
+    --ink-soft: #7f7367;
+    --ink-faint: #aca094;
+    --border: #ebe3d5;
+    --border-strong: #ddd1be;
+    --shadow-sm: 0 2px 8px rgba(76, 67, 58, 0.045);
+    --shadow-md: 0 8px 24px rgba(76, 67, 58, 0.075);
+    --shadow-lg: 0 18px 42px rgba(76, 67, 58, 0.13);
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Hiragino Sans', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+  }
+  button { cursor: pointer; }
+
+  /* Subtle milky cream grid-dot stationery backdrop */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image: radial-gradient(rgba(169, 134, 92, 0.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+    z-index: 0;
+  }
+
+  /* Topbar: symmetrical 3-zone */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(252, 250, 245, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .brand-logo {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--cream-soft);
+    border: 1px solid var(--cream-mist);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .brand-text { min-width: 0; }
+  .brand-title {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .nav-pills {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--bg-muted);
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .nav-btn.active {
+    background: var(--bg-card);
+    color: var(--cream-deep);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .topbar-right {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+  }
+  .lock-chip {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 6px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .lock-chip.locked {
+    background: var(--cream-soft);
+    color: var(--cream-deep);
+    border-color: var(--cream-mist);
+  }
+
+  /* Mobile nav */
+  .mobile-nav {
+    display: none;
+    padding: 0 12px 10px;
+  }
+  .mobile-nav-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    background: var(--bg-muted);
+    padding: 4px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .mobile-nav .nav-btn {
+    padding: 7px 4px;
+    font-size: 12px;
+    text-align: center;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 780px) {
+    .topbar-inner { grid-template-columns: 1fr auto; }
+    .topbar .nav-pills { display: none; }
+    .mobile-nav { display: block; }
+  }
+
+  /* Main container */
+  .main {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 96px;
+  }
+  .view-section { display: none; }
+  .view-section.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Cards */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 18px;
+  }
+  .card-muted {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 8px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.16s ease;
+  }
+  .btn:hover { background: var(--bg-muted); }
+  .btn-cream {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: #ffffff;
+  }
+  .btn-cream:hover { background: var(--cream-deep); border-color: var(--cream-deep); }
+  .btn-soft {
+    background: var(--cream-soft);
+    border-color: var(--cream-mist);
+    color: var(--cream-deep);
+  }
+  .btn-soft:hover { background: var(--cream-mist); }
+  .btn-danger {
+    background: #fdf2f2;
+    border-color: #f3c6c6;
+    color: #b44c4c;
+  }
+  .btn-sm { padding: 5px 11px; font-size: 12px; }
+
+  /* Gacha Banner */
+  .gacha-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f2e6 60%, #f1eadc 100%);
+    border: 1px solid var(--cream-mist);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 700px) {
+    .gacha-card { grid-template-columns: 1fr; }
+  }
+  .gacha-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg-card);
+    border: 1px solid var(--cream-mist);
+    color: var(--cream-deep);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .gacha-msg {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0 0 10px;
+  }
+  .gacha-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .gacha-pill {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--ink-soft);
+  }
+  .gacha-pill strong { color: var(--ink); }
+  .gacha-pill.yi strong { color: var(--cream-deep); }
+  .gacha-pill.ji strong { color: var(--caramel); }
+  .gacha-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .gacha-recall {
+    width: 78px;
+    height: 92px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    padding: 4px 4px 12px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .gacha-recall img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+  .gacha-recall-empty {
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  /* Stats strip */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  @media (max-width: 640px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  .stat-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .stat-num { font-size: 20px; font-weight: 800; color: var(--ink); }
+  .stat-label { font-size: 12px; color: var(--ink-soft); }
+
+  /* Throwback strip */
+  .throwback-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .throwback-box.show { display: block; }
+  .throwback-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .throwback-list {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .throwback-item {
+    flex: 0 0 132px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 6px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .throwback-item:hover { transform: translateY(-2px); }
+  .throwback-item img {
+    width: 100%;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--bg-muted);
+  }
+  .throwback-cap {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Toolbar */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1 1 230px;
+    max-width: 360px;
+  }
+  .search-input {
+    width: 100%;
+    padding: 9px 34px 9px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    font-size: 13px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--cream); }
+  .search-clear {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: var(--bg-muted);
+    color: var(--ink-soft);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .search-clear.show { display: flex; }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .chip.active {
+    background: var(--cream-soft);
+    border-color: var(--cream);
+    color: var(--cream-deep);
+  }
+
+  /* Batch Bar */
+  .batch-bar {
+    display: none;
+    background: var(--cream-soft);
+    border: 1px solid var(--cream-mist);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .batch-bar.show { display: flex; }
+  .batch-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* Gallery Grid */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 520px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  }
+  .plog-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 8px 8px 12px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .plog-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .plog-card.selected {
+    border-color: var(--cream-deep);
+    box-shadow: 0 0 0 2px rgba(213, 184, 146, 0.42);
+  }
+  .plog-thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--bg-muted);
+  }
+  .plog-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .plog-thumb.loaded { opacity: 1; }
+  .plog-badge-tl {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .plog-badge-tr {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 11px;
+    color: var(--cream-deep);
+  }
+  .plog-check {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    border: 2px solid var(--cream);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .batch-mode .plog-check { display: flex; }
+  .plog-card.selected .plog-check { background: var(--cream-deep); border-color: var(--cream-deep); }
+
+  .plog-body { padding: 8px 4px 0; }
+  .plog-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .plog-sub {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 3px;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .plog-sub span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* Empty state */
+  .empty-state {
+    text-align: center;
+    padding: 46px 18px;
+    background: var(--bg-card);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    color: var(--ink-soft);
+  }
+  .empty-emoji { font-size: 38px; margin-bottom: 8px; }
+
+  /* View 2: Story Reel */
+  .reel-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .spread-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .spread-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .spread-date { font-size: 14px; font-weight: 800; color: var(--cream-deep); }
+  .spread-tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--ink-soft); }
+  .spread-grid-1 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .spread-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .spread-grid-3 { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 1fr 1fr; gap: 10px; }
+  .spread-grid-3 .spread-photo:first-child { grid-row: span 2; }
+  @media (max-width: 600px) {
+    .spread-grid-3 { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .spread-grid-3 .spread-photo:first-child { grid-column: span 2; grid-row: span 1; }
+  }
+  .spread-photo {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--bg-muted);
+    min-height: 170px;
+    max-height: 360px;
+    cursor: pointer;
+  }
+  .spread-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .spread-note {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--bg-soft);
+    padding: 10px 14px;
+    border-radius: 12px;
+    border-left: 3px solid var(--cream);
+  }
+
+  /* View 3: Mood Calendar */
+  .cal-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .cal-nav { display: flex; align-items: center; gap: 8px; }
+  .cal-month-title { font-size: 17px; font-weight: 800; min-width: 110px; text-align: center; }
+  .cal-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+  .cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+  .cal-cell {
+    aspect-ratio: 1 / 1.08;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+    position: relative;
+    overflow: hidden;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+  .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+  .cal-cell.today { border-color: var(--cream-deep); box-shadow: inset 0 0 0 1px var(--cream-deep); }
+  .cal-cell.active { box-shadow: 0 0 0 2px var(--cream); }
+  .cal-cell-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+  }
+  .cal-cell-num {
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 999px;
+    padding: 1px 6px;
+    align-self: flex-start;
+  }
+  .cal-cell-mood {
+    position: relative;
+    z-index: 1;
+    font-size: 13px;
+    align-self: flex-end;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 999px;
+    padding: 1px 5px;
+  }
+  .mood-bars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .mood-bar-item {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .mood-bar-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--bg-muted);
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .mood-bar-fill { height: 100%; background: var(--cream); border-radius: 999px; }
+
+  /* View 4: Plog Lab */
+  .lab-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 16px;
+  }
+  @media (max-width: 820px) { .lab-grid { grid-template-columns: 1fr; } }
+  .lab-title { font-size: 15px; font-weight: 800; margin: 0 0 6px; }
+  .lab-desc { font-size: 12px; color: var(--ink-soft); margin: 0 0 12px; }
+  .canvas-preview-wrap {
+    background: var(--bg-muted);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+    margin-top: 12px;
+  }
+  .canvas-preview-wrap canvas {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+  }
+  .prompt-box {
+    background: linear-gradient(135deg, var(--cream-soft), #f7f1e6);
+    border: 1px solid var(--cream-mist);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .stamps-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .stamp-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    background: var(--bg-soft);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    opacity: 0.52;
+  }
+  .stamp-item.unlocked {
+    opacity: 1;
+    background: var(--bg-card);
+    border-color: var(--cream-mist);
+    box-shadow: var(--shadow-sm);
+  }
+  .stamp-icon { font-size: 22px; flex-shrink: 0; }
+  .stamp-name { font-size: 12px; font-weight: 700; }
+  .stamp-cond { font-size: 11px; color: var(--ink-soft); }
+
+  /* Floating Draggable Canelé Caramel Pudding FAB */
+  .fab-wrap {
+    position: fixed;
+    top: 76px;
+    right: 18px;
+    z-index: 60;
+    touch-action: none;
+    user-select: none;
+  }
+  .fab-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: linear-gradient(145deg, #f9f2e4, #ebd8bc);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+  .fab-menu {
+    position: absolute;
+    top: 64px;
+    right: 0;
+    width: 196px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    padding: 6px;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .fab-menu.open { display: flex; }
+  .fab-menu-item {
+    border: none;
+    background: transparent;
+    text-align: left;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fab-menu-item:hover { background: var(--cream-soft); color: var(--cream-deep); }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(76, 67, 58, 0.40);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 560px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .modal-head {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-title { font-size: 15px; font-weight: 800; margin: 0; }
+  .modal-close {
+    border: none;
+    background: var(--bg-muted);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 14px;
+  }
+  .modal-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .modal-foot {
+    padding: 12px 18px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Forms */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; position: relative; }
+  .field label { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+  .field-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .input, .select, .textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 11px;
+    font-size: 13px;
+    background: var(--bg-soft);
+    outline: none;
+  }
+  .input:focus, .select:focus, .textarea:focus {
+    border-color: var(--cream);
+    background: #fff;
+  }
+  .textarea { min-height: 76px; resize: vertical; }
+
+  /* Combobox dropdown */
+  .combo-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 95;
+    background: #fff;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    box-shadow: var(--shadow-md);
+    max-height: 150px;
+    overflow-y: auto;
+    display: none;
+    margin-top: 3px;
+  }
+  .combo-list.open { display: block; }
+  .combo-opt {
+    padding: 7px 11px;
+    font-size: 12px;
+    cursor: pointer;
+  }
+  .combo-opt:hover { background: var(--cream-soft); color: var(--cream-deep); }
+
+  /* iOS-safe file upload label */
+  .upload-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 22px 14px;
+    border: 2px dashed var(--cream);
+    border-radius: 14px;
+    background: var(--cream-soft);
+    color: var(--cream-deep);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .sr-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(76, 67, 58, 0.92);
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    z-index: 120;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.22s ease;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Cinema Slideshow Modal */
+  .cinema-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(45, 39, 33, 0.95);
+    color: #fff;
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 18px;
+  }
+  .cinema-backdrop.open { display: flex; }
+  .cinema-stage {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 10px 0;
+  }
+  .cinema-stage img {
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 14px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    object-fit: contain;
+  }
+  .cinema-caption {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 10px;
+  }
+
+  /* PIN Lock Screen */
+  .pin-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    background: var(--bg);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .pin-overlay.open { display: flex; }
+  .pin-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px 22px;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M6.5 10C6.5 8 8.8 6.5 12 6.5C15.2 6.5 17.5 8 17.5 10L18.8 18.2C19 19.3 18 20.2 16.8 20.2H7.2C6 20.2 5 19.3 5.2 18.2L6.5 10Z" fill="#F2DEC0"/>
+          <path d="M7 9.2C7 7.5 9.2 6.2 12 6.2C14.8 6.2 17 7.5 17 9.2C17 10 15.8 10.8 15 10.4C14.2 10 13.6 11.4 12.6 11.2C11.6 11 11 10 10 10.6C9 11.2 7 10.2 7 9.2Z" fill="#B68B62"/>
+          <circle cx="12" cy="4.6" r="1.5" fill="#D59B8F"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">每一日手账</div>
+        <div class="brand-sub">Everyday Plog · 奶油拾光</div>
+      </div>
+    </div>
+
+    <nav class="nav-pills" aria-label="主导航">
+      <button class="nav-btn active" data-view="view-home">🍮 手账首页</button>
+      <button class="nav-btn" data-view="view-reel">🎞️ 故事胶片</button>
+      <button class="nav-btn" data-view="view-cal">🗓️ 心情月历</button>
+      <button class="nav-btn" data-view="view-lab">✨ Plog 实验室</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button id="btn-lock-toggle" class="lock-chip" title="隐私密码锁">🔓 未上锁</button>
+    </div>
+  </div>
+
+  <div class="mobile-nav">
+    <div class="mobile-nav-grid">
+      <button class="nav-btn active" data-view="view-home">🍮 首页</button>
+      <button class="nav-btn" data-view="view-reel">🎞️ 胶片</button>
+      <button class="nav-btn" data-view="view-cal">🗓️ 月历</button>
+      <button class="nav-btn" data-view="view-lab">✨ 实验室</button>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <!-- VIEW 1: HOME -->
+  <section id="view-home" class="view-section active">
+    <div class="gacha-card">
+      <div>
+        <div class="gacha-badge">🍮 今日奶油运势扭蛋</div>
+        <p id="gacha-msg" class="gacha-msg">点击右侧扭蛋，抽取今天的日常温柔签文～</p>
+        <div class="gacha-meta">
+          <span class="gacha-pill yi">宜 <strong id="gacha-yi">—</strong></span>
+          <span class="gacha-pill ji">忌 <strong id="gacha-ji">—</strong></span>
+          <span class="gacha-pill">幸运小物 <strong id="gacha-lucky">—</strong></span>
+        </div>
+      </div>
+      <div class="gacha-right">
+        <div id="gacha-recall" class="gacha-recall" title="今日拾光切片">
+          <span class="gacha-recall-empty">今日<br/>拾光</span>
+        </div>
+        <button id="btn-gacha-pull" class="btn btn-cream">✨ 抽今日签</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-num" id="stat-total">0</span>
+        <span class="stat-label">全部碎片</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-month">0</span>
+        <span class="stat-label">本月记录</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-fav">0</span>
+        <span class="stat-label">★ 精选时刻</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="stat-private">0</span>
+        <span class="stat-label">🔒 私密珍藏</span>
+      </div>
+    </div>
+
+    <div id="throwback-box" class="throwback-box">
+      <div class="throwback-head">
+        <span id="throwback-title">🕰️ 那年今日 · 随机拾光</span>
+        <button id="btn-refresh-throwback" class="btn btn-sm">↻ 换一组</button>
+      </div>
+      <div id="throwback-list" class="throwback-list"></div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <input id="search-input" class="search-input" type="text" placeholder="搜索标题、地点、标签或心情…" />
+        <button id="btn-search-clear" class="search-clear" aria-label="清空搜索">✕</button>
+      </div>
+      <div class="filter-chips">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="shareable">🌸 日常公开</button>
+        <button class="chip" data-filter="private">🔒 私密仅自己可见</button>
+        <button class="chip" data-filter="todo">📝 待补全信息</button>
+        <button class="chip" data-filter="fav">★ 精选</button>
+        <button id="btn-batch-toggle" class="btn btn-soft btn-sm">☑ 批量管理</button>
+      </div>
+    </div>
+
+    <div id="batch-bar" class="batch-bar">
+      <div style="font-size:13px;font-weight:700;color:var(--cream-deep);">
+        已选择 <span id="batch-count">0</span> 张
+      </div>
+      <div class="batch-actions">
+        <button id="btn-batch-all" class="btn btn-sm">全选当前</button>
+        <button id="btn-batch-exif" class="btn btn-soft btn-sm">📅 自动读取拍摄日期</button>
+        <button id="btn-batch-edit" class="btn btn-cream btn-sm">✏️ 批量编辑</button>
+        <button id="btn-batch-fav" class="btn btn-sm">★ 设为精选</button>
+        <button id="btn-batch-booklet" class="btn btn-soft btn-sm">📒 导出专题分享册</button>
+        <button id="btn-batch-del" class="btn btn-danger btn-sm">🗑️ 删除</button>
+        <button id="btn-batch-exit" class="btn btn-sm">完成</button>
+      </div>
+    </div>
+
+    <div id="gallery-grid" class="gallery-grid"></div>
+    <div id="gallery-empty" class="empty-state" style="display:none;">
+      <div class="empty-emoji">🍮</div>
+      <div style="font-weight:700;margin-bottom:6px;">还没有手账照片哦</div>
+      <div style="font-size:12px;margin-bottom:14px;">点击右上角悬浮焦糖布丁，或下方按钮上传你的第一张日常碎片吧</div>
+      <button id="btn-empty-upload" class="btn btn-cream">+ 上传手账照片</button>
+    </div>
+  </section>
+
+  <!-- VIEW 2: STORY REEL -->
+  <section id="view-reel" class="view-section">
+    <div class="reel-header">
+      <div>
+        <h2 style="margin:0;font-size:17px;">🎞️ 故事胶片</h2>
+        <div style="font-size:12px;color:var(--ink-soft);">按日期与地点自动拼贴成韩系杂志风 Plog 版面</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <select id="reel-cat-filter" class="select" style="width:auto;padding:7px 12px;">
+          <option value="all">全部分类</option>
+          <option value="☕ 探店美食">☕ 探店美食</option>
+          <option value="🌤️ 散步风景">🌤️ 散步风景</option>
+          <option value="🎀 OOTD穿搭">🎀 OOTD穿搭</option>
+          <option value="🏠 居家宅记">🏠 居家宅记</option>
+          <option value="✈️ 旅行碎片">✈️ 旅行碎片</option>
+          <option value="🐾 可爱瞬间">🐾 可爱瞬间</option>
+          <option value="🎨 手作阅读">🎨 手作阅读</option>
+        </select>
+        <button id="btn-cinema-start" class="btn btn-cream">▶ 影院放映回忆</button>
+      </div>
+    </div>
+    <div id="reel-container"></div>
+  </section>
+
+  <!-- VIEW 3: MOOD CALENDAR -->
+  <section id="view-cal" class="view-section">
+    <div class="card">
+      <div class="cal-top">
+        <div>
+          <h2 style="margin:0;font-size:17px;">🗓️ 心情月历</h2>
+          <div style="font-size:12px;color:var(--ink-soft);">每天的心情调色盘与照片足迹</div>
+        </div>
+        <div class="cal-nav">
+          <button id="btn-cal-prev" class="btn btn-sm">‹ 上月</button>
+          <span id="cal-month-title" class="cal-month-title">2026年12月</span>
+          <button id="btn-cal-today" class="btn btn-soft btn-sm">本月</button>
+          <button id="btn-cal-next" class="btn btn-sm">下月 ›</button>
+        </div>
+      </div>
+      <div class="cal-weekdays">
+        <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+      </div>
+      <div id="cal-grid" class="cal-grid"></div>
+      <div id="mood-bars" class="mood-bars"></div>
+    </div>
+
+    <div id="cal-day-detail" class="card" style="margin-top:14px;display:none;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="cal-day-title" style="font-size:14px;">选中日期</strong>
+        <button id="btn-cal-day-upload" class="btn btn-soft btn-sm">+ 补录这天</button>
+      </div>
+      <div id="cal-day-list" class="gallery-grid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: PLOG LAB -->
+  <section id="view-lab" class="view-section">
+    <div class="lab-grid">
+      <div class="card">
+        <h2 class="lab-title">🖼️ Plog 拼图明信片生成器</h2>
+        <p class="lab-desc">挑选最近或精选照片，一键合成淡奶油韩系 2×2 / 3×3 拼图明信片（支持保存 PNG）</p>
+        <div class="form-row">
+          <div class="field">
+            <label>网格版式</label>
+            <select id="pc-layout" class="select">
+              <option value="2">2×2 四宫格</option>
+              <option value="3">3×3 九宫格</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>相框配色</label>
+            <select id="pc-theme" class="select">
+              <option value="cream">淡奶黄油 (#f7f0e2)</option>
+              <option value="oat">燕麦拿铁 (#f3eee4)</option>
+              <option value="peach">杏桃奶霜 (#f9ece5)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:8px;">
+          <div class="field">
+            <label>选图范围</label>
+            <select id="pc-source" class="select">
+              <option value="latest">最新上传的日常公开</option>
+              <option value="fav">★ 精选照片</option>
+              <option value="random">随机抽取</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>明信片标题</label>
+            <input id="pc-caption" class="input" type="text" value="Everyday Plog · 每一日温柔" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <button id="btn-pc-render" class="btn btn-cream">✨ 生成明信片</button>
+          <button id="btn-pc-download" class="btn btn-soft">⬇ 保存 PNG 图片</button>
+        </div>
+        <div class="canvas-preview-wrap">
+          <canvas id="pc-canvas" width="720" height="860"></canvas>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <h2 class="lab-title">🎲 今日拍照灵感盲盒</h2>
+          <p class="lab-desc">不知道拍什么时抽一个日常小命题，拍完直接一键记录</p>
+          <div class="prompt-box">
+            <div id="prompt-cat" style="font-size:11px;font-weight:700;color:var(--cream-deep);margin-bottom:4px;">☕ 探店美食</div>
+            <div id="prompt-text" style="font-size:14px;font-weight:700;line-height:1.5;">拍下今天喝到的第一杯饮品和窗边的光影。</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-prompt-spin" class="btn btn-soft">↻ 换个灵感</button>
+            <button id="btn-prompt-use" class="btn btn-cream">📸 用这个灵感上传</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="lab-title">🏅 生活拾光印章馆</h2>
+          <p class="lab-desc">随着你的日常记录慢慢点亮的奶油印章</p>
+          <div id="stamps-grid" class="stamps-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Floating Draggable Canelé Caramel Pudding FAB -->
+<div id="fab-wrap" class="fab-wrap">
+  <button id="fab-btn" class="fab-btn" aria-label="可露丽焦糖布丁快捷菜单" title="可自由拖拽位置">
+    <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <ellipse cx="18" cy="29" rx="12" ry="3.2" fill="#FFFFFF" opacity="0.9"/>
+      <path d="M10 14C10 11 13.2 9 18 9C22.8 9 26 11 26 14L27.8 26.2C28 27.6 26.7 28.6 25.1 28.6H10.9C9.3 28.6 8 27.6 8.2 26.2L10 14Z" fill="#F4DFB8" stroke="#D5B892" stroke-width="1.2"/>
+      <path d="M10.4 13.4C10.4 10.8 13.6 9 18 9C22.4 9 25.6 10.8 25.6 13.4C25.6 14.5 24 15.6 22.8 15C21.6 14.4 20.6 16.5 19.2 16.2C17.8 15.9 16.8 14.4 15.4 15.3C14 16.2 10.4 14.7 10.4 13.4Z" fill="#9E734E"/>
+      <ellipse cx="18" cy="8.2" rx="4.2" ry="2.4" fill="#FFFDF9"/>
+      <circle cx="18" cy="6.2" r="1.8" fill="#D9988C"/>
+    </svg>
+  </button>
+  <div id="fab-menu" class="fab-menu">
+    <button id="fab-upload" class="fab-menu-item">📸 上传手账照片</button>
+    <button id="fab-backup" class="fab-menu-item">📤 分享 / 备份与归档</button>
+    <button id="fab-lock" class="fab-menu-item">🔒 设置 / 管理密码锁</button>
+  </div>
+</div>
+
+<!-- Upload / Single Edit Modal -->
+<div id="modal-entry" class="modal-backdrop">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="modal-entry-title" class="modal-title">上传手账照片</h3>
+      <button class="modal-close" data-close="modal-entry">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="upload-area-wrap">
+        <label for="entry-file-input" class="upload-zone">
+          <span>📷 点击选择 1 张或多张生活照片</span>
+          <span style="font-size:11px;font-weight:500;color:var(--ink-soft);">自动清除 EXIF 隐私信息（保留可选日期供一键读取）并生成轻量化缩略图</span>
+        </label>
+        <input id="entry-file-input" class="sr-file-input" type="file" accept="image/*" multiple />
+        <div id="upload-preview-count" style="font-size:12px;color:var(--cream-deep);margin-top:6px;font-weight:700;"></div>
+      </div>
+
+      <div id="single-preview-wrap" style="display:none;text-align:center;">
+        <img id="single-preview-img" src="" alt="预览" style="max-height:220px;border-radius:12px;object-fit:contain;background:var(--bg-muted);" />
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>手账标题 / 一句话</label>
+          <input id="f-title" class="input" type="text" placeholder="例如：阳光正好时的焦糖布丁" />
+        </div>
+        <div class="field">
+          <div class="field-head">
+            <label>拍摄日期（可选）</label>
+            <button id="btn-single-exif-date" type="button" class="btn btn-soft btn-sm" style="padding:2px 8px;font-size:11px;">📅 读取EXIF日期</button>
+          </div>
+          <input id="f-date" class="input" type="date" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>地点 / 场景</label>
+          <input id="f-place" class="input" type="text" placeholder="例如：咖啡馆、家里、公园" autocomplete="off" />
+          <div id="combo-place" class="combo-list"></div>
+        </div>
+        <div class="field">
+          <label>日常分类</label>
+          <select id="f-category" class="select">
+            <option value="☕ 探店美食">☕ 探店美食</option>
+            <option value="🌤️ 散步风景">🌤️ 散步风景</option>
+            <option value="🎀 OOTD穿搭">🎀 OOTD穿搭</option>
+            <option value="🏠 居家宅记">🏠 居家宅记</option>
+            <option value="✈️ 旅行碎片">✈️ 旅行碎片</option>
+            <option value="🐾 可爱瞬间">🐾 可爱瞬间</option>
+            <option value="🎨 手作阅读">🎨 手作阅读</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>当时心情</label>
+          <select id="f-mood" class="select">
+            <option value="☀️ 开心">☀️ 开心</option>
+            <option value="☁️ 放空">☁️ 放空</option>
+            <option value="✨ 心动">✨ 心动</option>
+            <option value="🍵 治愈">🍵 治愈</option>
+            <option value="🌧️ emo">🌧️ emo</option>
+            <option value="🔥 充实">🔥 充实</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>天气贴纸</label>
+          <select id="f-weather" class="select">
+            <option value="☀️ 晴">☀️ 晴</option>
+            <option value="⛅ 多云">⛅ 多云</option>
+            <option value="🌧️ 雨">🌧️ 雨</option>
+            <option value="🌙 夜晚">🌙 夜晚</option>
+            <option value="❄️ 微凉">❄️ 微凉</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>公开 / 私密</label>
+          <select id="f-visibility" class="select">
+            <option value="shareable">🌸 日常公开</option>
+            <option value="private">🔒 私密仅自己可见</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>自定义标签（逗号分隔）</label>
+          <input id="f-tags" class="input" type="text" placeholder="例如：甜品, 周末" autocomplete="off" />
+          <div id="combo-tags" class="combo-list"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-head">
+          <label>手账碎碎念（备注）</label>
+          <button id="btn-random-note" type="button" class="btn btn-soft btn-sm" style="padding:2px 9px;font-size:11px;">✨ 一键填入温柔日常短句</button>
+        </div>
+        <textarea id="f-note" class="textarea" placeholder="写下当时的气味、声音或小感想；懒得写也可点右上角一键填入短句～"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button id="btn-entry-fav" class="btn btn-soft" style="display:none;">☆ 精选</button>
+      <button id="btn-entry-del" class="btn btn-danger" style="display:none;">🗑️ 删除</button>
+      <button class="btn" data-close="modal-entry">取消</button>
+      <button id="btn-entry-save" class="btn btn-cream">保存手账</button>
+    </div>
+  </div>
+</div>
+
+<!-- Batch Edit Modal -->
+<div id="modal-batch" class="modal-backdrop">
+  <div class="modal-panel" style="max-width:640px;">
+    <div class="modal-head">
+      <h3 class="modal-title">✏️ 批量分拣编辑 (<span id="be-total">0</span> 张)</h3>
+      <button class="modal-close" data-close="modal-batch">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="card-muted" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--ink-soft);">
+        <span>填写需要统一修改的字段（留空保持原样），或点右侧一键从原图 EXIF 提取拍摄日期：</span>
+        <button id="btn-be-exif" type="button" class="btn btn-soft btn-sm">📅 自动读取照片拍摄日期</button>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>统一日期</label>
+          <input id="be-date" class="input" type="date" />
+        </div>
+        <div class="field">
+          <label>统一地点 / 场景</label>
+          <input id="be-place" class="input" type="text" placeholder="留空表示不修改" autocomplete="off" />
+          <div id="combo-be-place" class="combo-list"></div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>统一分类</label>
+          <select id="be-category" class="select">
+            <option value="">（保持原样）</option>
+            <option value="☕ 探店美食">☕ 探店美食</option>
+            <option value="🌤️ 散步风景">🌤️ 散步风景</option>
+            <option value="🎀 OOTD穿搭">🎀 OOTD穿搭</option>
+            <option value="🏠 居家宅记">🏠 居家宅记</option>
+            <option value="✈️ 旅行碎片">✈️ 旅行碎片</option>
+            <option value="🐾 可爱瞬间">🐾 可爱瞬间</option>
+            <option value="🎨 手作阅读">🎨 手作阅读</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>统一心情</label>
+          <select id="be-mood" class="select">
+            <option value="">（保持原样）</option>
+            <option value="☀️ 开心">☀️ 开心</option>
+            <option value="☁️ 放空">☁️ 放空</option>
+            <option value="✨ 心动">✨ 心动</option>
+            <option value="🍵 治愈">🍵 治愈</option>
+            <option value="🌧️ emo">🌧️ emo</option>
+            <option value="🔥 充实">🔥 充实</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>统一公开 / 私密</label>
+          <select id="be-visibility" class="select">
+            <option value="">（保持原样）</option>
+            <option value="shareable">🌸 日常公开</option>
+            <option value="private">🔒 私密仅自己可见</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>追加标签（逗号分隔）</label>
+          <input id="be-tags" class="input" type="text" placeholder="例如：周末探店" />
+        </div>
+      </div>
+      <div id="be-cards-list" style="display:flex;flex-direction:column;gap:10px;margin-top:4px;"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="modal-batch">取消</button>
+      <button id="btn-be-apply" class="btn btn-cream">应用批量修改</button>
+    </div>
+  </div>
+</div>
+
+<!-- Backup / Share Modal -->
+<div id="modal-backup" class="modal-backdrop">
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 class="modal-title">📤 分享、备份与轻量化归档</h3>
+      <button class="modal-close" data-close="modal-backup">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="card-muted">
+        <div style="font-weight:700;font-size:13px;margin-bottom:4px;">📦 大容量安全备份（JSON）</div>
+        <div style="font-size:12px;color:var(--ink-soft);margin-bottom:10px;">
+          照片多了之后，建议使用「增量备份」或「每 80 张分卷导出」，防止手机浏览器内存溢出。
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button id="btn-export-inc" class="btn btn-cream btn-sm">⚡ 增量备份（仅新增/修改）</button>
+          <button id="btn-export-chunk" class="btn btn-soft btn-sm">📚 分卷导出（每 80 张一包）</button>
+        </div>
+        <div id="backup-status-text" style="font-size:11px;color:var(--ink-soft);margin-top:8px;"></div>
+      </div>
+
+      <div class="card-muted">
+        <div style="font-weight:700;font-size:13px;margin-bottom:6px;">📥 从备份文件恢复（JSON）</div>
+        <label for="import-json-input" class="upload-zone" style="padding:14px;">
+          <span>📂 选择 .json 备份文件恢复手账数据</span>
+        </label>
+        <input id="import-json-input" class="sr-file-input" type="file" accept=".json,application/json,text/plain" />
+      </div>
+
+      <div class="card-muted">
+        <div style="font-weight:700;font-size:13px;margin-bottom:4px;">🪶 一键轻量化归档</div>
+        <div style="font-size:12px;color:var(--ink-soft);margin-bottom:8px;">
+          将「1 年前且未标 ★ 精选」的老照片原图转为轻量化缩略图（保留全部文字、日期和心情），大幅释放手机存储空间。
+        </div>
+        <button id="btn-run-archive" class="btn btn-sm">✨ 立即扫描并轻量化归档</button>
+      </div>
+
+      <div class="card-muted" style="font-size:12px;color:var(--ink-soft);line-height:1.6;">
+        <strong style="color:var(--ink);">📒 专题分享 & 手机桌面安装小贴士：</strong><br/>
+        • 想把几张日常发给朋友看？在首页点「☑ 批量管理」选中照片后点「📒 导出专题分享册」，会自动过滤所有「🔒 私密仅自己可见」照片。<br/>
+        • 分享当前网址给朋友后，每个人的照片都保存在各自手机本地，彼此完全隔离、互不泄露。<br/>
+        • iPhone 在 Safari 点「分享 → 添加到主屏幕」，即可拥有焦糖布丁图标桌面 App。
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close="modal-backup">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- PIN Modal -->
+<div id="modal-pin" class="modal-backdrop">
+  <div class="modal-panel" style="max-width:360px;">
+    <div class="modal-head">
+      <h3 class="modal-title">🔒 隐私密码锁（SHA-256）</h3>
+      <button class="modal-close" data-close="modal-pin">✕</button>
+    </div>
+    <div class="modal-body">
+      <div style="font-size:12px;color:var(--ink-soft);">设置 4~6 位数字密码，打开页面或点击「锁定」后需要输入密码才可查看手账。</div>
+      <div class="field">
+        <label>输入新密码（4~6位数字）</label>
+        <input id="pin-new-input" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="例如：1234" />
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button id="btn-pin-clear" class="btn btn-danger btn-sm">移除密码锁</button>
+      <button id="btn-pin-save" class="btn btn-cream btn-sm">启用密码锁</button>
+    </div>
+  </div>
+</div>
+
+<!-- PIN Lock Overlay -->
+<div id="pin-overlay" class="pin-overlay">
+  <div class="pin-box">
+    <div style="font-size:34px;margin-bottom:8px;">🍮🔒</div>
+    <div style="font-size:16px;font-weight:800;margin-bottom:4px;">每一日手账已锁定</div>
+    <div style="font-size:12px;color:var(--ink-soft);margin-bottom:14px;">请输入隐私密码解锁</div>
+    <input id="pin-unlock-input" class="input" type="password" inputmode="numeric" maxlength="6" placeholder="输入密码" style="text-align:center;font-size:18px;letter-spacing:6px;margin-bottom:12px;" />
+    <button id="btn-pin-unlock" class="btn btn-cream" style="width:100%;">解锁手账</button>
+  </div>
+</div>
+
+<!-- Cinema Slideshow Modal -->
+<div id="cinema-backdrop" class="cinema-backdrop">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <span style="font-size:14px;font-weight:700;">🎞️ 影院放映回忆</span>
+    <button id="btn-cinema-close" class="btn btn-sm">✕ 退出放映</button>
+  </div>
+  <div class="cinema-stage">
+    <img id="cinema-img" src="" alt="放映图片" />
+  </div>
+  <div>
+    <div class="cinema-caption">
+      <div id="cinema-title" style="font-size:16px;font-weight:700;margin-bottom:4px;"></div>
+      <div id="cinema-meta" style="font-size:12px;opacity:0.8;"></div>
+    </div>
+    <div style="display:flex;justify-content:center;gap:10px;">
+      <button id="btn-cinema-prev" class="btn btn-sm">‹ 上一张</button>
+      <button id="btn-cinema-play" class="btn btn-cream btn-sm">⏸ 暂停</button>
+      <button id="btn-cinema-next" class="btn btn-sm">下一张 ›</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+
+const FORTUNES = ["今天适合买一束不贵的小花，放在书桌最顺眼的位置。", "把手机调成静音一小时，专心喝完一杯热饮吧。", "路过熟悉的街角时多看一眼天空，会有温柔的晚霞。", "今天拍下的第一张照片，可能会成为年底最喜欢的一张。", "哪怕只是换了一双喜欢的袜子，今天也是可爱的一天。", "别急着把所有事做完，先去吃一顿热乎乎的饭。", "今天会有意想不到的好消息，像刚出炉的奶油布丁一样香。", "整理相册时删掉三张模糊的截图，心情也会跟着变轻。", "微风很舒服，适合绕远路走回家，顺便买个小甜点。", "今天适合穿奶油白或燕麦色的衣服，气色会特别温柔。", "给自己留二十分钟发呆时间，什么都不用想也没关系。", "你认真生活的小细节，其实一直都在发光。", "今天适合和好朋友发一张刚拍的日常照，分享一点小确幸。", "如果今天有点累，就早点洗完澡钻进刚晒过的被窝。", "咖啡或奶茶的第一口，记得先深呼吸再喝下去。", "今天对自己的小失误宽容一点，明天依然可以重新开始。", "去一家没去过的小店或菜市场逛逛，会有新鲜的灵感。", "把想说的话写进手账里，情绪就会慢慢变得柔软。", "今天的好运藏在细节里：也许是刚赶上的绿灯或顺滑的笔。", "阳光正好时，拍一张手边小物和光影的合影吧。", "不用和任何人比进度，按自己的节奏慢慢走就很好。", "今天适合听一张轻快的歌单，一边收拾桌面一边哼歌。", "点一份平时舍不得加的小料，今天值得被自己宠爱一下。", "把未读消息清一清，留出空白给真正重要的事情。", "今天可能会偶遇一只可爱的小猫或小狗，记得抓拍。", "睡前涂上喜欢的护手霜，感谢自己今天也努力生活了。", "今天适合翻看半年前的旧照片，你会发现自己成长了很多。", "天气不管晴还是雨，都有属于它的拍照滤镜。", "今天做决定不用太纠结，选那个让你觉得轻松的选项。", "在笔记本或手机备忘录里写下今天最开心的三件小事。", "今天适合尝一口焦糖或蜂蜜味的小点心，甜度刚刚好。", "把桌上的杂物收进抽屉，眼前的秩序感会带来好运。", "如果收到别人的夸奖，今天请大方地说谢谢并收下。", "傍晚六点左右的光线最适合拍照，别错过窗边的颜色。", "今天适合少刷十分钟短视频，多看几页一直想看的书。", "哪怕计划被打乱了一点点，也可能是另一个惊喜的开端。", "今天适合穿最舒服的鞋子，走一段轻快的路。", "记得多喝两杯温水，皮肤和心情都会感谢你。", "把喜欢的那张照片设成锁屏，每次亮屏都会笑一下。", "今天适合给植物浇浇水，或者看看路边新长出的嫩芽。", "有些烦恼放到明天早上再想，往往就变小了一半。", "今天你会发现一个原本以为丢了的小物件，失而复得。", "试着用第三人称视角夸夸自己，今天已经做得很棒了。", "今天适合买一张好看的明信片或贴纸，奖励认真的自己。", "遇到排队的时候别焦躁，正好可以看看周围有趣的小细节。", "今天适合做一件一直拖着的小事，做完会超级爽快。", "空气里有好闻的味道，可能是刚出炉的面包或雨后的草地。", "今天不用强迫自己合群，一个人安静待着也很充实。", "给很久没联系但想起的朋友点个赞或发个表情包吧。", "今天拍一张俯视视角的桌面或餐桌，很有生活杂志感。", "别忘了抬头看看云的形状，今天的云朵很像棉花糖。", "今天适合尝试一道没做过或没点过的新菜品。", "把耳机里的音量调低一格，听听城市里温柔的背景音。", "今天你的直觉很准，第一眼看中的小东西通常不会错。", "给自己泡一杯热茶，看茶叶慢慢舒展开的过程很治愈。", "今天适合把衣柜里最软的那件毛衣或卫衣穿出来。", "哪怕只是一张超市小票或电影票根，也可以拍照留念。", "今天对陌生人释放一点小善意，它会绕一圈回到你身边。", "睡前半小时把手机放到够不到的地方，会睡得格外香甜。", "今天适合记录一个「没什么大不了但很开心」的瞬间。", "遇到风大的时候，就当成大自然在帮你吹走烦恼。", "今天你的耐心值满格，适合做需要细致心意的小事。", "如果今天不想说话，用一张照片代替千言万语也很好。", "去便利店挑一瓶包装最可爱的新饮料尝尝看吧。", "今天适合把相册里的精选照片整理成一个小专题。", "记得舒展一下肩膀和脖子，深吸一口气再缓缓吐出。", "今天会有一段刚刚好的巧合，让你觉得生活挺浪漫的。", "别小看每天十分钟的散步，它正在悄悄治愈你。", "今天适合用暖色调的滤镜或构图，记录干净的日常。", "把冰箱里快过期的食材变成一顿丰盛的创意料理吧。", "今天适合在窗边看一会儿天色从亮变暗的过程。", "心里想做的那件小事，今天就可以迈出第一步。", "今天你会突然明白一个之前卡住的小问题，豁然开朗。", "给自己准备一个小仪式感，比如点一支香薰或换上新床单。", "今天适合拍一张脚下的影子，或者地面落叶的纹理。", "不必事事追求满分，八十分的松弛感反而最迷人。", "今天适合和家人或室友分享一块切好的水果。", "把没用的群消息折叠起来，世界瞬间安静又清爽。", "今天你的审美在线，随手拍的构图都会很有故事感。", "如果刚好在下雨，听着雨声喝热汤是今天限定的幸福。", "今天适合重温一部看过很多遍的老电影或老综艺。", "遇到纠结的买买买，先放进购物车睡一觉再说。", "今天适合在阳光下伸个大懒腰，把困意全都赶跑。", "你以前种下的善意或努力，今天会悄悄冒出小芽。", "今天适合记录一顿自己亲手做的简单早餐或夜宵。", "哪怕今天什么特别的事都没发生，平安顺遂就是大吉。", "今天适合把桌面壁纸换成自己拍过的一张风景照。", "别忘了检查一下包里有没有带纸巾和小零钱，有备无患。", "今天适合用「太好了」代替「好麻烦」，心情会奇妙地变好。", "在日落前出门走走，你会收获一份免费的金色滤镜。", "今天适合把想买的清单列出来，分清「需要」和「想要」。", "如果今天有点小沮丧，允许自己吃一颗糖再继续。", "今天适合拍下身边正在认真陪伴你的小物件。", "保持一点好奇心，熟悉的通勤路上也有没注意过的招牌。", "今天适合把手机相册里重复的连拍清理一下，轻装上阵。", "祝你今天胃口很好、睡眠很香、拍照一次就出片。", "今天的好心情不需要理由，就像阳光照在窗台一样自然。", "把今天的快乐存进每一日手账里，以后翻看一定会感谢现在。", "明天又是新的一页，今天请放心把句号画得圆圆满满。", "今天也是被生活温柔托住的一天，请尽情享受此时此刻。"];
+const YI_POOL = ["喝热拿铁", "拍天空", "整理桌面", "早睡半小时", "吃小甜点", "听轻音乐", "绕远路散步", "买一枝花", "夸夸自己", "清理相册", "换新壁纸", "喝温开水", "写三行日记", "涂护手霜", "看日落", "穿浅色衣服", "吃一顿热饭", "放空十分钟", "给植物浇水", "翻旧照片", "点香薰", "逛小超市", "拍光影", "分享日常", "深呼吸", "看几页书", "吃当季水果", "洗晒枕套", "整理衣柜", "用可爱杯子", "拍街头小店", "学个新菜", "少刷手机", "晒晒太阳", "记录票根", "给朋友发图", "挑一张贴纸", "伸个懒腰", "逛公园", "做个小手工", "喝花草茶", "尝新品饮料", "列愿望清单", "看老电影", "拍脚下影子", "收拾包包", "吃刚出炉面包", "早起伸展", "留白发呆", "存一张精选"];
+const JI_POOL = ["熬夜刷屏", "空腹喝冰饮", "过度内耗", "边走边看手机", "暴饮暴食", "自我否定", "囤积坏情绪", "久坐不动", "冲动下单", "忘记喝水", "带情绪睡觉", "盲目攀比", "乱堆杂物", "敷衍吃饭", "过度咖啡因", "看太久屏幕", "憋着不倾诉", "硬撑疲惫", "踩点出门", "乱丢小票", "跳过早餐", "沉迷冷笑话", "忘记防晒", "把手机带进被窝", "随便凑合", "纠结小失误", "忽视天气变化", "一直低头", "拖延收尾", "忘记充电", "强迫完美", "乱花冤枉钱", "错过晚霞", "不吃蔬菜", "把话说太满", "乱删原图", "忽视身体信号", "和自己较劲", "乱买无用小物", "深夜emo", "忘记备份", "吃太咸太辣", "久盯暗处屏幕", "丢三落四", "急着赶路", "冷落老朋友", "过度敏感", "忘记微笑", "把明天塞太满", "错过好光线"];
+const LUCKY_ITEMS = ["奶油盐面包", "浅杏色发夹", "帆布托特包", "热美式咖啡", "白桃气泡水", "格子小手帕", "银色小耳钉", "奶油色围巾", "草莓大福", "透明雨伞", "复古胶片感滤镜", "木质小梳子", "香草味润唇膏", "薄荷糖", "羊绒袜子", "手账小印章", "热牛奶", "奶茶色口红", "燕麦曲奇", "小雏菊", "降噪耳机", "玻璃水杯", "燕麦针织衫", "蛋挞", "柑橘味护手霜", "拍立得相框", "牛角包", "便利贴", "暖手宝", "蓝莓酸奶", "珍珠项链", "抹茶拿铁", "细头中性笔", "小镜子", "肉桂卷", "云朵抱枕", "橘子汽水", "毛绒挂件", "太阳镜", "焦糖布丁", "方格笔记本", "香蕉牛奶", "帆布鞋", "小夜灯", "蜂蜜柚子茶", "条纹衬衫", "玛德琳蛋糕", "香薰蜡烛", "明信片", "玫瑰花茶", "苹果派", "发圈", "热可可", "便当盒", "白衬衫", "曲奇铁盒", "气泡水", "小风车", "棉花糖", "苏打饼干", "陶瓷马克杯", "柠檬茶", "贝雷帽", "手链", "舒芙蕾", "水彩笔", "热豆浆", "小书签", "杏仁豆腐", "毛线帽", "果冻", "小胸针", "乌龙茶", "司康饼", "零钱包", "香梨", "风铃", "华夫饼", "卡包", "茉莉花茶", "芝士蛋糕", "钥匙扣", "烤红薯", "便利本", "荔枝糖", "小台灯", "布朗尼", "晴天娃娃", "百香果", "斜挎包", "桃子味糖果", "和纸胶带", "热汤面", "小发卡", "千层蛋糕", "薄荷茶", "小票夹", "葡萄软糖", "可颂三明治", "奶油小方"];
+const GENTLE_NOTES = ["今天的阳光软绵绵的，随手拍下这一刻。", "微风吹过的时候，突然觉得日常本身就很浪漫。", "把这一帧安静又温暖的小确幸存进手账里。", "没什么特别的大事，但今天的心情刚刚好。", "光影落在桌角的那几分钟，让人忍不住想留下来。", "慢慢生活、好好吃饭，每一天都值得被记录。", "当时空气里有淡淡的甜香，现在想起来还是很开心。", "在忙碌的缝隙里偷得一小段属于自己的松弛时光。", "以后再翻开这张照片，一定会想起今天的温柔。", "不用刻意摆拍，生活原本的样子就很可爱。", "哪怕只是路边的一抹光线，也想和未来的自己分享。", "今天也很努力地生活了，给自己一个小拥抱。", "天气很好，步履轻快，连影子都看起来很开心。", "把这一刻的温度和心情，轻轻折叠进每一日手账。", "喜欢这种不慌不忙、刚刚好的生活节奏。", "平凡的一天里，也藏着让人嘴角上扬的小细节。"];
+
+const PHOTO_PROMPTS = [
+  { cat: '☕ 探店美食', text: '拍下今天喝到的第一杯饮品和窗边的光影。' },
+  { cat: '🌤️ 散步风景', text: '抬头拍一张今天傍晚 6 点左右的天空或云朵。' },
+  { cat: '🎀 OOTD穿搭', text: '对着电梯镜或全身镜，记录今天身上最喜欢的单品。' },
+  { cat: '🏠 居家宅记', text: '俯拍一张此刻书桌或床头柜上的小物件组合。' },
+  { cat: '🐾 可爱瞬间', text: '抓拍路边偶遇的小猫、小狗，或可爱的小招牌。' },
+  { cat: '🎨 手作阅读', text: '拍下正在看的书页折角，或刚贴好的一张可爱贴纸。' },
+  { cat: '✈️ 旅行碎片', text: '留存一张地铁票、小票或路牌，记录走过的街道。' },
+  { cat: '☕ 探店美食', text: '给刚端上桌的热乎点心或面包拍一张 45 度特写。' },
+];
+
+const STAMPS = [
+  { id: 'first', icon: '🍮', name: '初遇每一日', cond: '上传第 1 张手账', check: (m) => m.length >= 1 },
+  { id: 'ten', icon: '🥐', name: '日常收藏家', cond: '累计 10 张手账', check: (m) => m.length >= 10 },
+  { id: 'thirty', icon: '🎞️', name: '胶片诗人', cond: '累计 30 张手账', check: (m) => m.length >= 30 },
+  { id: 'hundred', icon: '🍰', name: '百张拾光', cond: '累计 100 张手账', check: (m) => m.length >= 100 },
+  { id: 'mood5', icon: '🎨', name: '情绪调色盘', cond: '集齐 5 种不同心情', check: (m) => new Set(m.map((x) => x.mood).filter(Boolean)).size >= 5 },
+  { id: 'place5', icon: '📍', name: '城市漫游者', cond: '打卡 5 个不同地点', check: (m) => new Set(m.map((x) => (x.place || '').trim()).filter(Boolean)).size >= 5 },
+  { id: 'secret', icon: '🔒', name: '温柔树洞', cond: '记录 1 条私密珍藏', check: (m) => m.some((x) => x.visibility === 'private') },
+  { id: 'gacha', icon: '🌼', name: '每日扭蛋控', cond: '抽过今日运势签', check: () => !!localStorage.getItem('everyday_gacha_today') },
+];
+
+/* ---------- Toast ---------- */
+let toastTimer = null;
+function showToast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+/* ---------- Pure-JS JPEG EXIF DateTimeOriginal Extractor ---------- */
+function extractExifDateFromBuffer(buf) {
+  try {
+    const view = new DataView(buf);
+    if (view.byteLength < 12 || view.getUint16(0, false) !== 0xFFD8) return '';
+    let offset = 2;
+    while (offset + 4 < view.byteLength) {
+      const marker = view.getUint16(offset, false);
+      offset += 2;
+      if (marker === 0xFFE1) {
+        const len = view.getUint16(offset, false);
+        if (offset + len > view.byteLength) break;
+        const exifHeader =
+          view.getUint8(offset + 2) === 0x45 &&
+          view.getUint8(offset + 3) === 0x78 &&
+          view.getUint8(offset + 4) === 0x69 &&
+          view.getUint8(offset + 5) === 0x66;
+        if (exifHeader) {
+          const tiffStart = offset + 8;
+          const little = view.getUint16(tiffStart, false) === 0x4949;
+          const ifd0Rel = view.getUint32(tiffStart + 4, little);
+          const readAscii = (pos, count) => {
+            let s = '';
+            for (let i = 0; i < count && pos + i < view.byteLength; i++) {
+              const ch = view.getUint8(pos + i);
+              if (ch === 0) break;
+              s += String.fromCharCode(ch);
+            }
+            return s;
+          };
+          const parseDateStr = (raw) => {
+            const m = raw.match(/(\d{4})[:\-/](\d{2})[:\-/](\d{2})/);
+            return m ? `${m[1]}-${m[2]}-${m[3]}` : '';
+          };
+          const scanIfd = (ifdRel) => {
+            const base = tiffStart + ifdRel;
+            if (base + 2 > view.byteLength) return { date: '', exifPtr: 0 };
+            const count = view.getUint16(base, little);
+            let date = '';
+            let exifPtr = 0;
+            for (let i = 0; i < count; i++) {
+              const ent = base + 2 + i * 12;
+              if (ent + 12 > view.byteLength) break;
+              const tag = view.getUint16(ent, little);
+              const valCount = view.getUint32(ent + 4, little);
+              const valOffset = view.getUint32(ent + 8, little);
+              if (tag === 0x8769) {
+                exifPtr = valOffset;
+              } else if (tag === 0x9003 || tag === 0x9004 || tag === 0x0132) {
+                const strPos = valCount > 4 ? tiffStart + valOffset : ent + 8;
+                const parsed = parseDateStr(readAscii(strPos, valCount));
+                if (parsed && (!date || tag === 0x9003)) date = parsed;
+              }
+            }
+            return { date, exifPtr };
+          };
+          const r0 = scanIfd(ifd0Rel);
+          if (r0.exifPtr) {
+            const rExif = scanIfd(r0.exifPtr);
+            if (rExif.date) return rExif.date;
+          }
+          if (r0.date) return r0.date;
+        }
+        break;
+      } else if ((marker & 0xFF00) !== 0xFF00) {
+        break;
+      } else {
+        const segLen = view.getUint16(offset, false);
+        offset += segLen;
+      }
+    }
+  } catch {}
+  return '';
+}
+
+/* ---------- IndexedDB (Split meta + images) ---------- */
+const DB_NAME = 'everyday_plog_db';
+const DB_VER = 1;
+let dbPromise = null;
+
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, DB_VER);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains('meta')) {
+        db.createObjectStore('meta', { keyPath: 'id' });
+      }
+      if (!db.objectStoreNames.contains('images')) {
+        db.createObjectStore('images', { keyPath: 'id' });
+      }
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+  return dbPromise;
+}
+
+async function dbGetAllMeta() {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('meta', 'readonly');
+    const req = tx.objectStore('meta').getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function dbPutMeta(item) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('meta', 'readwrite');
+    tx.objectStore('meta').put(item);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function dbPutImage(rec) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('images', 'readwrite');
+    tx.objectStore('images').put(rec);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+async function dbGetImage(id) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('images', 'readonly');
+    const req = tx.objectStore('images').get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function dbDeleteEntry(id) {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(['meta', 'images'], 'readwrite');
+    tx.objectStore('meta').delete(id);
+    tx.objectStore('images').delete(id);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+
+/* ---------- LRU Cache for Images ---------- */
+const LRU_MAX = 120;
+const imgLru = new Map();
+
+async function getThumbSrc(id) {
+  if (imgLru.has(id)) {
+    const v = imgLru.get(id);
+    imgLru.delete(id);
+    imgLru.set(id, v);
+    return v.thumb || v.full || '';
+  }
+  const rec = await dbGetImage(id);
+  if (!rec) return '';
+  imgLru.set(id, rec);
+  if (imgLru.size > LRU_MAX) {
+    const firstKey = imgLru.keys().next().value;
+    imgLru.delete(firstKey);
+  }
+  return rec.thumb || rec.full || '';
+}
+
+async function getFullSrc(id) {
+  const rec = await dbGetImage(id);
+  if (!rec) return '';
+  return rec.full || rec.thumb || '';
+}
+
+/* ---------- Image Processing (Extract EXIF date + Strip EXIF + Resize) ---------- */
+async function processImageFile(file) {
+  const buf = await file.arrayBuffer();
+  const exifDate = extractExifDateFromBuffer(buf);
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('读取失败'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('图片解码失败'));
+      img.onload = () => {
+        const makeCanvas = (maxSide, quality) => {
+          let w = img.naturalWidth;
+          let h = img.naturalHeight;
+          if (Math.max(w, h) > maxSide) {
+            const scale = maxSide / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const c = document.createElement('canvas');
+          c.width = w;
+          c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          return c.toDataURL('image/jpeg', quality);
+        };
+        resolve({
+          exifDate,
+          full: makeCanvas(1440, 0.84),
+          thumb: makeCanvas(460, 0.72),
+        });
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ---------- State ---------- */
+let allMeta = [];
+let currentFilter = 'all';
+let searchQuery = '';
+let batchMode = false;
+let selectedIds = new Set();
+let editingId = null;
+let pendingFiles = [];
+let pendingExifDate = '';
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+let selectedCalDay = '';
+let currentPromptIdx = 0;
+
+/* ---------- Lazy Image Observer ---------- */
+const thumbObserver = new IntersectionObserver((entries) => {
+  entries.forEach(async (ent) => {
+    if (!ent.isIntersecting) return;
+    const img = ent.target;
+    thumbObserver.unobserve(img);
+    const id = img.dataset.id;
+    if (!id || img.dataset.loaded === '1') return;
+    const src = await getThumbSrc(id);
+    if (src) {
+      img.src = src;
+      img.dataset.loaded = '1';
+      img.onload = () => img.classList.add('loaded');
+    }
+  });
+}, { rootMargin: '180px' });
+
+/* ---------- Anti-repeat Shuffle Decks for Gacha ---------- */
+function drawFromDeck(storageKey, pool) {
+  let deck = [];
+  try { deck = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch { deck = []; }
+  if (!Array.isArray(deck) || deck.length === 0) {
+    deck = pool.map((_, i) => i);
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+  }
+  const idx = deck.pop();
+  localStorage.setItem(storageKey, JSON.stringify(deck));
+  return pool[idx];
+}
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+}
+
+async function renderGacha(forceNew = false) {
+  const today = getTodayStr();
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('everyday_gacha_today') || 'null'); } catch { saved = null; }
+  if (forceNew || !saved || saved.date !== today) {
+    saved = {
+      date: today,
+      msg: drawFromDeck('everyday_deck_fortune', FORTUNES),
+      yi: drawFromDeck('everyday_deck_yi', YI_POOL),
+      ji: drawFromDeck('everyday_deck_ji', JI_POOL),
+      lucky: drawFromDeck('everyday_deck_lucky', LUCKY_ITEMS),
+      recallId: allMeta.length ? allMeta[Math.floor(Math.random() * allMeta.length)].id : null,
+    };
+    localStorage.setItem('everyday_gacha_today', JSON.stringify(saved));
+  }
+  $('gacha-msg').textContent = saved.msg;
+  $('gacha-yi').textContent = saved.yi;
+  $('gacha-ji').textContent = saved.ji;
+  $('gacha-lucky').textContent = saved.lucky;
+
+  const recallBox = $('gacha-recall');
+  recallBox.innerHTML = '';
+  const target = allMeta.find((x) => x.id === saved.recallId) || (allMeta.length ? allMeta[0] : null);
+  if (target) {
+    const src = await getThumbSrc(target.id);
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = target.title || '今日拾光';
+      recallBox.appendChild(img);
+      recallBox.onclick = () => openSingleEdit(target.id);
+      return;
+    }
+  }
+  recallBox.innerHTML = '<span class="gacha-recall-empty">今日<br/>拾光</span>';
+  recallBox.onclick = null;
+}
+
+/* ---------- Navigation ---------- */
+function switchView(viewId) {
+  document.querySelectorAll('.view-section').forEach((el) => {
+    el.classList.toggle('active', el.id === viewId);
+  });
+  document.querySelectorAll('.nav-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.view === viewId);
+  });
+  if (viewId === 'view-reel') renderReel();
+  if (viewId === 'view-cal') renderCalendar();
+  if (viewId === 'view-lab') renderLab();
+}
+
+document.querySelectorAll('.nav-btn').forEach((btn) => {
+  btn.addEventListener('click', () => switchView(btn.dataset.view));
+});
+
+/* ---------- Stats & Throwback ---------- */
+function renderStats() {
+  const ym = getTodayStr().slice(0, 7);
+  $('stat-total').textContent = allMeta.length;
+  $('stat-month').textContent = allMeta.filter((x) => (x.date || '').startsWith(ym)).length;
+  $('stat-fav').textContent = allMeta.filter((x) => x.fav).length;
+  $('stat-private').textContent = allMeta.filter((x) => x.visibility === 'private').length;
+}
+
+async function renderThrowback() {
+  const box = $('throwback-box');
+  const list = $('throwback-list');
+  if (allMeta.length < 3) {
+    box.classList.remove('show');
+    return;
+  }
+  box.classList.add('show');
+  const md = getTodayStr().slice(5);
+  const yr = getTodayStr().slice(0, 4);
+  const sameDay = allMeta.filter((x) => x.date && x.date.slice(5) === md && x.date.slice(0, 4) !== yr);
+  let picks = sameDay;
+  if (picks.length > 0) {
+    $('throwback-title').textContent = '🕰️ 那年今日的温柔片段';
+  } else {
+    $('throwback-title').textContent = '🕰️ 随机拾光胶囊';
+    const pool = [...allMeta].sort(() => Math.random() - 0.5);
+    picks = pool.slice(0, 5);
+  }
+  list.innerHTML = '';
+  for (const item of picks.slice(0, 6)) {
+    const div = document.createElement('div');
+    div.className = 'throwback-item';
+    const img = document.createElement('img');
+    img.src = await getThumbSrc(item.id);
+    img.alt = item.title || '拾光';
+    const cap = document.createElement('div');
+    cap.className = 'throwback-cap';
+    cap.textContent = `${item.date || '某天'} · ${item.title || item.place || '日常'}`;
+    div.append(img, cap);
+    div.onclick = () => openSingleEdit(item.id);
+    list.appendChild(div);
+  }
+}
+
+/* ---------- Gallery ---------- */
+function getFilteredMeta() {
+  const q = searchQuery.trim().toLowerCase();
+  return allMeta
+    .filter((item) => {
+      if (currentFilter === 'shareable' && item.visibility === 'private') return false;
+      if (currentFilter === 'private' && item.visibility !== 'private') return false;
+      if (currentFilter === 'fav' && !item.fav) return false;
+      if (currentFilter === 'todo' && (item.title || '').trim() && (item.place || '').trim() && item.date) return false;
+      if (!q) return true;
+      const hay = `${item.title || ''} ${item.place || ''} ${item.category || ''} ${item.mood || ''} ${item.tags || ''} ${item.note || ''} ${item.date || ''}`.toLowerCase();
+      return hay.includes(q);
+    })
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+function renderGallery() {
+  const grid = $('gallery-grid');
+  const empty = $('gallery-empty');
+  const items = getFilteredMeta();
+  grid.classList.toggle('batch-mode', batchMode);
+  grid.innerHTML = '';
+
+  if (items.length === 0) {
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  const frag = document.createDocumentFragment();
+  items.forEach((item) => {
+    const card = document.createElement('div');
+    card.className = 'plog-card' + (selectedIds.has(item.id) ? ' selected' : '');
+    card.dataset.id = item.id;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'plog-thumb-wrap';
+
+    const img = document.createElement('img');
+    img.className = 'plog-thumb';
+    img.dataset.id = item.id;
+    img.alt = item.title || '手账照片';
+    thumbObserver.observe(img);
+    wrap.appendChild(img);
+
+    if (item.mood) {
+      const tl = document.createElement('span');
+      tl.className = 'plog-badge-tl';
+      tl.textContent = item.mood.split(' ')[0];
+      wrap.appendChild(tl);
+    }
+    if (item.visibility === 'private' || item.fav) {
+      const tr = document.createElement('span');
+      tr.className = 'plog-badge-tr';
+      tr.textContent = `${item.visibility === 'private' ? '🔒' : ''}${item.fav ? '★' : ''}`;
+      wrap.appendChild(tr);
+    }
+
+    const chk = document.createElement('div');
+    chk.className = 'plog-check';
+    chk.textContent = selectedIds.has(item.id) ? '✓' : '';
+    wrap.appendChild(chk);
+
+    const body = document.createElement('div');
+    body.className = 'plog-body';
+    const title = document.createElement('div');
+    title.className = 'plog-title';
+    title.textContent = item.title || item.category || '未命名碎片';
+    const sub = document.createElement('div');
+    sub.className = 'plog-sub';
+    const s1 = document.createElement('span');
+    s1.textContent = item.place || item.category || '日常';
+    const s2 = document.createElement('span');
+    s2.textContent = item.date || '未填日期';
+    sub.append(s1, s2);
+    body.append(title, sub);
+
+    card.append(wrap, body);
+    card.addEventListener('click', () => {
+      if (batchMode) {
+        if (selectedIds.has(item.id)) selectedIds.delete(item.id);
+        else selectedIds.add(item.id);
+        $('batch-count').textContent = selectedIds.size;
+        card.classList.toggle('selected', selectedIds.has(item.id));
+        chk.textContent = selectedIds.has(item.id) ? '✓' : '';
+      } else {
+        openSingleEdit(item.id);
+      }
+    });
+    frag.appendChild(card);
+  });
+  grid.appendChild(frag);
+}
+
+/* ---------- Combobox Suggestions ---------- */
+function setupCombobox(inputId, listId, extractor) {
+  const input = $(inputId);
+  const list = $(listId);
+  const showList = () => {
+    const q = input.value.trim().toLowerCase();
+    const vals = [...new Set(allMeta.flatMap(extractor).map((s) => s.trim()).filter(Boolean))];
+    const matched = vals.filter((v) => !q || v.toLowerCase().includes(q)).slice(0, 12);
+    if (!matched.length) { list.classList.remove('open'); return; }
+    list.innerHTML = '';
+    matched.forEach((v) => {
+      const opt = document.createElement('div');
+      opt.className = 'combo-opt';
+      opt.textContent = v;
+      opt.onmousedown = (e) => {
+        e.preventDefault();
+        input.value = v;
+        list.classList.remove('open');
+      };
+      list.appendChild(opt);
+    });
+    list.classList.add('open');
+  };
+  input.addEventListener('focus', showList);
+  input.addEventListener('input', showList);
+  input.addEventListener('blur', () => setTimeout(() => list.classList.remove('open'), 150));
+}
+
+setupCombobox('f-place', 'combo-place', (x) => [x.place || '']);
+setupCombobox('f-tags', 'combo-tags', (x) => (x.tags || '').split(/[,，]/));
+setupCombobox('be-place', 'combo-be-place', (x) => [x.place || '']);
+
+/* ---------- Modals ---------- */
+function openModal(id) { $(id).classList.add('open'); }
+function closeModal(id) { $(id).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach((btn) => {
+  btn.addEventListener('click', () => closeModal(btn.dataset.close));
+});
+
+/* ---------- Single Upload / Edit ---------- */
+let delConfirmArmed = false;
+
+function openUploadModal(prefillCat = '', prefillNote = '', prefillDate = '') {
+  editingId = null;
+  pendingFiles = [];
+  pendingExifDate = '';
+  delConfirmArmed = false;
+  $('modal-entry-title').textContent = '上传手账照片';
+  $('upload-area-wrap').style.display = 'block';
+  $('single-preview-wrap').style.display = 'none';
+  $('upload-preview-count').textContent = '';
+  $('entry-file-input').value = '';
+  $('f-title').value = '';
+  $('f-date').value = prefillDate || '';
+  $('f-place').value = '';
+  $('f-category').value = prefillCat || '☕ 探店美食';
+  $('f-mood').value = '☀️ 开心';
+  $('f-weather').value = '☀️ 晴';
+  $('f-visibility').value = 'shareable';
+  $('f-tags').value = '';
+  $('f-note').value = prefillNote || '';
+  $('btn-entry-fav').style.display = 'none';
+  $('btn-entry-del').style.display = 'none';
+  openModal('modal-entry');
+}
+
+async function openSingleEdit(id) {
+  const item = allMeta.find((x) => x.id === id);
+  if (!item) return;
+  editingId = id;
+  pendingFiles = [];
+  pendingExifDate = item.exifDate || '';
+  delConfirmArmed = false;
+  $('modal-entry-title').textContent = '编辑手账详情';
+  $('upload-area-wrap').style.display = 'none';
+  $('single-preview-wrap').style.display = 'block';
+  $('single-preview-img').src = await getFullSrc(id);
+  $('f-title').value = item.title || '';
+  $('f-date').value = item.date || '';
+  $('f-place').value = item.place || '';
+  $('f-category').value = item.category || '☕ 探店美食';
+  $('f-mood').value = item.mood || '☀️ 开心';
+  $('f-weather').value = item.weather || '☀️ 晴';
+  $('f-visibility').value = item.visibility || 'shareable';
+  $('f-tags').value = item.tags || '';
+  $('f-note').value = item.note || '';
+  $('btn-entry-fav').style.display = 'inline-flex';
+  $('btn-entry-fav').textContent = item.fav ? '★ 已精选' : '☆ 设为精选';
+  $('btn-entry-del').style.display = 'inline-flex';
+  $('btn-entry-del').textContent = '🗑️ 删除';
+  openModal('modal-entry');
+}
+
+$('entry-file-input').addEventListener('change', async (e) => {
+  pendingFiles = Array.from(e.target.files || []);
+  pendingExifDate = '';
+  if (pendingFiles.length) {
+    const buf = await pendingFiles[0].arrayBuffer();
+    pendingExifDate = extractExifDateFromBuffer(buf);
+  }
+  $('upload-preview-count').textContent = pendingFiles.length ? `已选择 ${pendingFiles.length} 张照片` : '';
+});
+
+$('btn-single-exif-date').addEventListener('click', () => {
+  if (pendingExifDate) {
+    $('f-date').value = pendingExifDate;
+    showToast(`已读取拍摄日期：${pendingExifDate} 📅`);
+  } else {
+    showToast('当前照片未检测到 EXIF 拍摄日期');
+  }
+});
+
+$('btn-random-note').addEventListener('click', () => {
+  const pick = GENTLE_NOTES[Math.floor(Math.random() * GENTLE_NOTES.length)];
+  $('f-note').value = pick;
+  showToast('已填入一句温柔日常短句 ✨');
+});
+
+$('btn-entry-fav').addEventListener('click', async () => {
+  if (!editingId) return;
+  const item = allMeta.find((x) => x.id === editingId);
+  if (!item) return;
+  item.fav = !item.fav;
+  item.updatedAt = Date.now();
+  await dbPutMeta(item);
+  $('btn-entry-fav').textContent = item.fav ? '★ 已精选' : '☆ 设为精选';
+  refreshAll();
+});
+
+$('btn-entry-del').addEventListener('click', async () => {
+  if (!editingId) return;
+  if (!delConfirmArmed) {
+    delConfirmArmed = true;
+    $('btn-entry-del').textContent = '再点一次确认删除';
+    setTimeout(() => {
+      delConfirmArmed = false;
+      if ($('btn-entry-del')) $('btn-entry-del').textContent = '🗑️ 删除';
+    }, 3000);
+    return;
+  }
+  await dbDeleteEntry(editingId);
+  allMeta = allMeta.filter((x) => x.id !== editingId);
+  imgLru.delete(editingId);
+  closeModal('modal-entry');
+  showToast('已删除该条手账');
+  refreshAll();
+});
+
+$('btn-entry-save').addEventListener('click', async () => {
+  const baseFields = {
+    title: $('f-title').value.trim(),
+    date: $('f-date').value,
+    place: $('f-place').value.trim(),
+    category: $('f-category').value,
+    mood: $('f-mood').value,
+    weather: $('f-weather').value,
+    visibility: $('f-visibility').value,
+    tags: $('f-tags').value.trim(),
+    note: $('f-note').value.trim(),
+  };
+
+  if (editingId) {
+    const item = allMeta.find((x) => x.id === editingId);
+    if (!item) return;
+    Object.assign(item, baseFields, { updatedAt: Date.now() });
+    await dbPutMeta(item);
+    closeModal('modal-entry');
+    showToast('已更新手账 ✨');
+    refreshAll();
+    return;
+  }
+
+  if (!pendingFiles.length) {
+    showToast('请先选择要上传的照片');
+    return;
+  }
+  $('btn-entry-save').disabled = true;
+  $('btn-entry-save').textContent = '处理中…';
+  try {
+    for (let i = 0; i < pendingFiles.length; i++) {
+      const processed = await processImageFile(pendingFiles[i]);
+      const id = `plog_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      const meta = {
+        id,
+        ...baseFields,
+        exifDate: processed.exifDate || '',
+        fav: false,
+        archived: false,
+        createdAt: Date.now() + i,
+        updatedAt: Date.now() + i,
+      };
+      await dbPutMeta(meta);
+      await dbPutImage({ id, full: processed.full, thumb: processed.thumb });
+      allMeta.push(meta);
+    }
+    closeModal('modal-entry');
+    showToast(`成功存入 ${pendingFiles.length} 张手账照片 🍮`);
+    refreshAll();
+  } catch (err) {
+    showToast('部分图片处理失败，请重试');
+  } finally {
+    $('btn-entry-save').disabled = false;
+    $('btn-entry-save').textContent = '保存手账';
+  }
+});
+
+/* ---------- Batch Management, EXIF Date & Edit ---------- */
+function setBatchMode(on) {
+  batchMode = on;
+  if (!on) selectedIds.clear();
+  $('batch-count').textContent = selectedIds.size;
+  $('batch-bar').classList.toggle('show', on);
+  $('btn-batch-toggle').classList.toggle('btn-cream', on);
+  renderGallery();
+}
+
+$('btn-batch-toggle').addEventListener('click', () => setBatchMode(!batchMode));
+$('btn-batch-exit').addEventListener('click', () => setBatchMode(false));
+
+$('btn-batch-all').addEventListener('click', () => {
+  const vis = getFilteredMeta();
+  const allSelected = vis.length > 0 && vis.every((x) => selectedIds.has(x.id));
+  if (allSelected) vis.forEach((x) => selectedIds.delete(x.id));
+  else vis.forEach((x) => selectedIds.add(x.id));
+  $('batch-count').textContent = selectedIds.size;
+  renderGallery();
+});
+
+async function applyExifDatesToSelected(alsoSyncModalInputs = false) {
+  if (!selectedIds.size) { showToast('请先选择照片'); return; }
+  let filled = 0;
+  for (const id of selectedIds) {
+    const item = allMeta.find((x) => x.id === id);
+    if (item && item.exifDate) {
+      item.date = item.exifDate;
+      item.updatedAt = Date.now();
+      await dbPutMeta(item);
+      if (alsoSyncModalInputs) {
+        const inp = document.querySelector(`[data-be-date="${id}"]`);
+        if (inp) inp.value = item.exifDate;
+      }
+      filled++;
+    }
+  }
+  if (filled) {
+    showToast(`已从 EXIF 自动读取并填入 ${filled} 张照片的拍摄日期 📅`);
+    refreshAll();
+  } else {
+    showToast('所选照片均未包含 EXIF 拍摄日期信息');
+  }
+}
+
+$('btn-batch-exif').addEventListener('click', () => applyExifDatesToSelected(false));
+$('btn-be-exif').addEventListener('click', () => applyExifDatesToSelected(true));
+
+$('btn-batch-fav').addEventListener('click', async () => {
+  if (!selectedIds.size) { showToast('请先选择照片'); return; }
+  for (const id of selectedIds) {
+    const item = allMeta.find((x) => x.id === id);
+    if (item) {
+      item.fav = true;
+      item.updatedAt = Date.now();
+      await dbPutMeta(item);
+    }
+  }
+  showToast(`已将 ${selectedIds.size} 张设为 ★ 精选`);
+  refreshAll();
+});
+
+let batchDelArmed = false;
+$('btn-batch-del').addEventListener('click', async () => {
+  if (!selectedIds.size) { showToast('请先选择照片'); return; }
+  if (!batchDelArmed) {
+    batchDelArmed = true;
+    $('btn-batch-del').textContent = '再点一次确认删除';
+    setTimeout(() => {
+      batchDelArmed = false;
+      $('btn-batch-del').textContent = '🗑️ 删除';
+    }, 3000);
+    return;
+  }
+  const ids = [...selectedIds];
+  for (const id of ids) {
+    await dbDeleteEntry(id);
+    imgLru.delete(id);
+  }
+  allMeta = allMeta.filter((x) => !selectedIds.has(x.id));
+  batchDelArmed = false;
+  $('btn-batch-del').textContent = '🗑️ 删除';
+  setBatchMode(false);
+  showToast(`已删除 ${ids.length} 张照片`);
+  refreshAll();
+});
+
+/* Batch Edit Modal */
+$('btn-batch-edit').addEventListener('click', async () => {
+  if (!selectedIds.size) { showToast('请先选择要编辑的照片'); return; }
+  const items = allMeta.filter((x) => selectedIds.has(x.id));
+  $('be-total').textContent = items.length;
+  $('be-date').value = '';
+  $('be-place').value = '';
+  $('be-category').value = '';
+  $('be-mood').value = '';
+  $('be-visibility').value = '';
+  $('be-tags').value = '';
+
+  const list = $('be-cards-list');
+  list.innerHTML = '';
+  for (const item of items.slice(0, 30)) {
+    const row = document.createElement('div');
+    row.className = 'card-muted';
+    row.style.cssText = 'display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:start;';
+    const img = document.createElement('img');
+    img.src = await getThumbSrc(item.id);
+    img.style.cssText = 'width:64px;height:80px;object-fit:cover;border-radius:8px;';
+
+    const right = document.createElement('div');
+    right.style.cssText = 'display:flex;flex-direction:column;gap:6px;';
+    const topRow = document.createElement('div');
+    topRow.style.cssText = 'display:grid;grid-template-columns:1fr auto;gap:6px;';
+    const tInput = document.createElement('input');
+    tInput.className = 'input';
+    tInput.placeholder = '单张标题';
+    tInput.value = item.title || '';
+    tInput.dataset.beTitle = item.id;
+    const dInput = document.createElement('input');
+    dInput.className = 'input';
+    dInput.type = 'date';
+    dInput.value = item.date || '';
+    dInput.dataset.beDate = item.id;
+    topRow.append(tInput, dInput);
+
+    const pRow = document.createElement('div');
+    pRow.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;';
+    const pInput = document.createElement('input');
+    pInput.className = 'input';
+    pInput.style.flex = '1';
+    pInput.placeholder = '地点';
+    pInput.value = item.place || '';
+    pInput.dataset.bePlace = item.id;
+
+    const syncBtn = document.createElement('button');
+    syncBtn.className = 'btn btn-soft btn-sm';
+    syncBtn.type = 'button';
+    syncBtn.textContent = '同步地点到全部';
+    syncBtn.onclick = () => {
+      $('be-place').value = pInput.value;
+      list.querySelectorAll('[data-be-place]').forEach((el) => { el.value = pInput.value; });
+      showToast('已将该地点同步到全部所选');
+    };
+    pRow.append(pInput, syncBtn);
+    right.append(topRow, pRow);
+    row.append(img, right);
+    list.appendChild(row);
+  }
+  if (items.length > 30) {
+    const tip = document.createElement('div');
+    tip.style.cssText = 'font-size:11px;color:var(--ink-soft);text-align:center;';
+    tip.textContent = `仅展示前 30 张单张卡片；上方统一字段将对全部 ${items.length} 张生效`;
+    list.appendChild(tip);
+  }
+  openModal('modal-batch');
+});
+
+$('btn-be-apply').addEventListener('click', async () => {
+  const uDate = $('be-date').value;
+  const uPlace = $('be-place').value.trim();
+  const uCat = $('be-category').value;
+  const uMood = $('be-mood').value;
+  const uVis = $('be-visibility').value;
+  const uTags = $('be-tags').value.trim();
+
+  const perTitle = {};
+  document.querySelectorAll('[data-be-title]').forEach((el) => { perTitle[el.dataset.beTitle] = el.value.trim(); });
+  const perDate = {};
+  document.querySelectorAll('[data-be-date]').forEach((el) => { perDate[el.dataset.beDate] = el.value; });
+  const perPlace = {};
+  document.querySelectorAll('[data-be-place]').forEach((el) => { perPlace[el.dataset.bePlace] = el.value.trim(); });
+
+  for (const id of selectedIds) {
+    const item = allMeta.find((x) => x.id === id);
+    if (!item) continue;
+    if (perTitle[id] !== undefined) item.title = perTitle[id];
+    if (perDate[id] !== undefined && perDate[id] !== '') item.date = perDate[id];
+    if (perPlace[id] !== undefined && perPlace[id] !== '') item.place = perPlace[id];
+    if (uDate) item.date = uDate;
+    if (uPlace) item.place = uPlace;
+    if (uCat) item.category = uCat;
+    if (uMood) item.mood = uMood;
+    if (uVis) item.visibility = uVis;
+    if (uTags) item.tags = item.tags ? `${item.tags}, ${uTags}` : uTags;
+    item.updatedAt = Date.now();
+    await dbPutMeta(item);
+  }
+  closeModal('modal-batch');
+  showToast(`已批量更新 ${selectedIds.size} 张手账 ✨`);
+  refreshAll();
+});
+
+/* ---------- Export Selected N Topic Share Booklet ---------- */
+function escHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+$('btn-batch-booklet').addEventListener('click', async () => {
+  if (!selectedIds.size) { showToast('请先选中要分享的照片'); return; }
+  const picked = allMeta.filter((x) => selectedIds.has(x.id));
+  const shareable = picked.filter((x) => x.visibility !== 'private');
+  if (!shareable.length) {
+    showToast('所选照片均为「🔒 私密仅自己可见」，已自动过滤保护隐私');
+    return;
+  }
+  const skipped = picked.length - shareable.length;
+  const cardsHtml = [];
+  for (const item of shareable) {
+    const src = await getFullSrc(item.id);
+    cardsHtml.push(`
+      <article class="card">
+        <img src="${src}" alt="${escHtml(item.title)}" />
+        <div class="meta">
+          <div class="title">${escHtml(item.title || item.category || '日常片段')}</div>
+          <div class="sub">${escHtml(item.date || '')} · ${escHtml(item.place || '')} ${escHtml(item.mood || '')}</div>
+          ${item.note ? `<p class="note">${escHtml(item.note)}</p>` : ''}
+        </div>
+      </article>
+    `);
+  }
+  const booklet = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>每一日专题手账册</title><style>body{margin:0;background:#fcfaf5;color:#4c433a;font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif;padding:24px 16px;}.wrap{max-width:860px;margin:0 auto;}h1{text-align:center;color:#a9865c;font-size:22px;margin-bottom:6px;}.subhead{text-align:center;font-size:12px;color:#7f7367;margin-bottom:24px;}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;}.card{background:#fff;border:1px solid #ebe3d5;border-radius:16px;padding:10px;box-shadow:0 4px 12px rgba(76,67,58,.05);}.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;}.meta{padding:10px 4px 4px;}.title{font-weight:700;font-size:14px;}.sub{font-size:12px;color:#7f7367;margin-top:4px;}.note{font-size:12px;background:#faf7f0;padding:8px 10px;border-radius:10px;border-left:3px solid #d5b892;margin:8px 0 0;line-height:1.5;}</style></head><body><div class="wrap"><h1>🍮 每一日专题手账册</h1><div class="subhead">共收录 ${shareable.length} 枚日常公开碎片</div><div class="grid">${cardsHtml.join('')}</div></div></body></html>`;
+  downloadBlob(new Blob([booklet], { type: 'text/html;charset=utf-8' }), `everyday-booklet-${getTodayStr()}.html`);
+  showToast(skipped ? `已导出 ${shareable.length} 张（自动过滤 ${skipped} 张私密照片）` : `已导出 ${shareable.length} 张专题分享册 📒`);
+});
+
+/* ---------- Story Reel ---------- */
+async function renderReel() {
+  const container = $('reel-container');
+  const cat = $('reel-cat-filter').value;
+  const list = allMeta
+    .filter((x) => cat === 'all' || x.category === cat)
+    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+
+  if (!list.length) {
+    container.innerHTML = '<div class="empty-state"><div class="empty-emoji">🎞️</div><div>还没有可拼贴的故事胶片，先去上传几张照片吧</div></div>';
+    return;
+  }
+
+  const groups = new Map();
+  list.forEach((item) => {
+    const key = `${item.date || '某一天'}__${item.place || item.category || '日常'}`;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(item);
+  });
+
+  container.innerHTML = '';
+  for (const [key, items] of groups) {
+    const [dateStr, placeStr] = key.split('__');
+    const spread = document.createElement('div');
+    spread.className = 'spread-card';
+
+    const meta = document.createElement('div');
+    meta.className = 'spread-meta';
+    const dSpan = document.createElement('span');
+    dSpan.className = 'spread-date';
+    dSpan.textContent = `${dateStr} · ${placeStr}`;
+    const tSpan = document.createElement('span');
+    tSpan.className = 'spread-tags';
+    const moods = [...new Set(items.map((x) => x.mood).filter(Boolean))].join(' ');
+    const weathers = [...new Set(items.map((x) => x.weather).filter(Boolean))].join(' ');
+    tSpan.textContent = `${weathers} ${moods}`;
+    meta.append(dSpan, tSpan);
+
+    const slice = items.slice(0, 3);
+    const grid = document.createElement('div');
+    grid.className = slice.length === 1 ? 'spread-grid-1' : slice.length === 2 ? 'spread-grid-2' : 'spread-grid-3';
+
+    for (const it of slice) {
+      const box = document.createElement('div');
+      box.className = 'spread-photo';
+      const img = document.createElement('img');
+      img.src = await getThumbSrc(it.id);
+      img.alt = it.title || '胶片';
+      box.appendChild(img);
+      box.onclick = () => openSingleEdit(it.id);
+      grid.appendChild(box);
+    }
+
+    spread.append(meta, grid);
+    const notes = items.map((x) => x.note || x.title).filter(Boolean);
+    if (notes.length) {
+      const nDiv = document.createElement('div');
+      nDiv.className = 'spread-note';
+      nDiv.textContent = notes.slice(0, 2).join(' / ');
+      spread.appendChild(nDiv);
+    }
+    container.appendChild(spread);
+  }
+}
+$('reel-cat-filter').addEventListener('change', renderReel);
+
+/* Cinema Slideshow */
+let cinemaList = [];
+let cinemaIdx = 0;
+let cinemaTimer = null;
+let cinemaPlaying = true;
+
+async function showCinemaSlide() {
+  if (!cinemaList.length) return;
+  const item = cinemaList[cinemaIdx];
+  $('cinema-img').src = await getFullSrc(item.id);
+  $('cinema-title').textContent = item.title || item.category || '温柔日常';
+  $('cinema-meta').textContent = `${item.date || ''} · ${item.place || ''} · ${item.mood || ''} (${cinemaIdx + 1}/${cinemaList.length})`;
+}
+
+function startCinemaTimer() {
+  clearInterval(cinemaTimer);
+  if (!cinemaPlaying) return;
+  cinemaTimer = setInterval(() => {
+    cinemaIdx = (cinemaIdx + 1) % cinemaList.length;
+    showCinemaSlide();
+  }, 3600);
+}
+
+$('btn-cinema-start').addEventListener('click', () => {
+  const cat = $('reel-cat-filter').value;
+  cinemaList = allMeta.filter((x) => cat === 'all' || x.category === cat);
+  if (!cinemaList.length) { showToast('当前分类暂无照片可放映'); return; }
+  cinemaIdx = 0;
+  cinemaPlaying = true;
+  $('btn-cinema-play').textContent = '⏸ 暂停';
+  $('cinema-backdrop').classList.add('open');
+  showCinemaSlide();
+  startCinemaTimer();
+});
+
+$('btn-cinema-close').addEventListener('click', () => {
+  clearInterval(cinemaTimer);
+  $('cinema-backdrop').classList.remove('open');
+});
+$('btn-cinema-prev').addEventListener('click', () => {
+  cinemaIdx = (cinemaIdx - 1 + cinemaList.length) % cinemaList.length;
+  showCinemaSlide();
+});
+$('btn-cinema-next').addEventListener('click', () => {
+  cinemaIdx = (cinemaIdx + 1) % cinemaList.length;
+  showCinemaSlide();
+});
+$('btn-cinema-play').addEventListener('click', () => {
+  cinemaPlaying = !cinemaPlaying;
+  $('btn-cinema-play').textContent = cinemaPlaying ? '⏸ 暂停' : '▶ 继续';
+  startCinemaTimer();
+});
+
+/* ---------- Mood Calendar ---------- */
+async function renderCalendar() {
+  const ym = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+  $('cal-month-title').textContent = `${calYear}年${calMonth + 1}月`;
+  const grid = $('cal-grid');
+  grid.innerHTML = '';
+
+  const firstDay = new Date(calYear, calMonth, 1).getDay();
+  const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+  const todayStr = getTodayStr();
+
+  const monthItems = allMeta.filter((x) => (x.date || '').startsWith(ym));
+  const byDay = new Map();
+  monthItems.forEach((x) => {
+    if (!byDay.has(x.date)) byDay.set(x.date, []);
+    byDay.get(x.date).push(x);
+  });
+
+  for (let i = 0; i < firstDay; i++) {
+    const empty = document.createElement('div');
+    empty.className = 'cal-cell empty';
+    grid.appendChild(empty);
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const ds = `${ym}-${String(d).padStart(2, '0')}`;
+    const cell = document.createElement('div');
+    cell.className = 'cal-cell' + (ds === todayStr ? ' today' : '') + (ds === selectedCalDay ? ' active' : '');
+    const items = byDay.get(ds) || [];
+    if (items.length) {
+      const bg = document.createElement('img');
+      bg.className = 'cal-cell-bg';
+      bg.src = await getThumbSrc(items[0].id);
+      bg.alt = ds;
+      cell.appendChild(bg);
+    }
+    const num = document.createElement('span');
+    num.className = 'cal-cell-num';
+    num.textContent = d;
+    cell.appendChild(num);
+
+    if (items.length) {
+      const m = document.createElement('span');
+      m.className = 'cal-cell-mood';
+      m.textContent = (items[0].mood || '☀️').split(' ')[0];
+      cell.appendChild(m);
+    }
+    cell.onclick = () => {
+      selectedCalDay = ds;
+      renderCalendar();
+      showCalDayDetail(ds, items);
+    };
+    grid.appendChild(cell);
+  }
+
+  const moodCounts = {};
+  monthItems.forEach((x) => {
+    if (!x.mood) return;
+    moodCounts[x.mood] = (moodCounts[x.mood] || 0) + 1;
+  });
+  const totalM = Object.values(moodCounts).reduce((a, b) => a + b, 0) || 1;
+  const bars = $('mood-bars');
+  bars.innerHTML = '';
+  const entries = Object.entries(moodCounts).sort((a, b) => b[1] - a[1]);
+  if (!entries.length) {
+    bars.innerHTML = '<div style="font-size:12px;color:var(--ink-soft);grid-column:1/-1;">本月暂无心情记录，上传时选择心情即可生成调色盘～</div>';
+  } else {
+    entries.forEach(([mood, cnt]) => {
+      const pct = Math.round((cnt / totalM) * 100);
+      const box = document.createElement('div');
+      box.className = 'mood-bar-item';
+      box.innerHTML = `<div style="display:flex;justify-content:space-between;"><span>${escHtml(mood)}</span><strong>${cnt} 次 (${pct}%)</strong></div><div class="mood-bar-track"><div class="mood-bar-fill" style="width:${pct}%"></div></div>`;
+      bars.appendChild(box);
+    });
+  }
+}
+
+async function showCalDayDetail(ds, items) {
+  const wrap = $('cal-day-detail');
+  const list = $('cal-day-list');
+  wrap.style.display = 'block';
+  $('cal-day-title').textContent = `${ds} 的记录 (${items.length} 张)`;
+  $('btn-cal-day-upload').onclick = () => openUploadModal('', '', ds);
+  list.innerHTML = '';
+  if (!items.length) {
+    list.innerHTML = '<div style="font-size:12px;color:var(--ink-soft);">这一天还没有照片，点右上角「+ 补录这天」添加吧</div>';
+    return;
+  }
+  for (const it of items) {
+    const card = document.createElement('div');
+    card.className = 'plog-card';
+    const img = document.createElement('img');
+    img.src = await getThumbSrc(it.id);
+    img.style.cssText = 'width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;';
+    const t = document.createElement('div');
+    t.className = 'plog-title';
+    t.style.marginTop = '6px';
+    t.textContent = it.title || it.place || '日常碎片';
+    card.append(img, t);
+    card.onclick = () => openSingleEdit(it.id);
+    list.appendChild(card);
+  }
+}
+
+$('btn-cal-prev').addEventListener('click', () => {
+  calMonth--;
+  if (calMonth < 0) { calMonth = 11; calYear--; }
+  renderCalendar();
+});
+$('btn-cal-next').addEventListener('click', () => {
+  calMonth++;
+  if (calMonth > 11) { calMonth = 0; calYear++; }
+  renderCalendar();
+});
+$('btn-cal-today').addEventListener('click', () => {
+  const now = new Date();
+  calYear = now.getFullYear();
+  calMonth = now.getMonth();
+  renderCalendar();
+});
+
+/* ---------- View 4: Plog Lab ---------- */
+function renderStamps() {
+  const grid = $('stamps-grid');
+  grid.innerHTML = '';
+  STAMPS.forEach((st) => {
+    const ok = st.check(allMeta);
+    const el = document.createElement('div');
+    el.className = 'stamp-item' + (ok ? ' unlocked' : '');
+    el.innerHTML = `<div class="stamp-icon">${st.icon}</div><div><div class="stamp-name">${st.name} ${ok ? '✓' : ''}</div><div class="stamp-cond">${st.cond}</div></div>`;
+    grid.appendChild(el);
+  });
+}
+
+function renderPromptBox() {
+  const p = PHOTO_PROMPTS[currentPromptIdx % PHOTO_PROMPTS.length];
+  $('prompt-cat').textContent = p.cat;
+  $('prompt-text').textContent = p.text;
+}
+
+$('btn-prompt-spin').addEventListener('click', () => {
+  currentPromptIdx = (currentPromptIdx + 1 + Math.floor(Math.random() * 3)) % PHOTO_PROMPTS.length;
+  renderPromptBox();
+});
+$('btn-prompt-use').addEventListener('click', () => {
+  const p = PHOTO_PROMPTS[currentPromptIdx % PHOTO_PROMPTS.length];
+  openUploadModal(p.cat, p.text);
+});
+
+async function renderPostcardCanvas() {
+  const n = Number($('pc-layout').value);
+  const theme = $('pc-theme').value;
+  const source = $('pc-source').value;
+  const caption = $('pc-caption').value.trim() || 'Everyday Plog';
+
+  const bgMap = { cream: '#f7f0e2', oat: '#f3eee4', peach: '#f9ece5' };
+  const borderMap = { cream: '#d5b892', oat: '#bfa98e', peach: '#dfb29e' };
+
+  const canvas = $('pc-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  ctx.fillStyle = bgMap[theme] || '#f7f0e2';
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.strokeStyle = borderMap[theme] || '#d5b892';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(18, 18, W - 36, H - 36);
+
+  let pool = allMeta.filter((x) => x.visibility !== 'private');
+  if (source === 'fav') pool = pool.filter((x) => x.fav);
+  if (source === 'random') pool = [...pool].sort(() => Math.random() - 0.5);
+  else pool = [...pool].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+  const need = n * n;
+  const picks = pool.slice(0, need);
+
+  const pad = 42;
+  const gap = 14;
+  const areaW = W - pad * 2;
+  const cell = Math.floor((areaW - gap * (n - 1)) / n);
+
+  for (let i = 0; i < need; i++) {
+    const col = i % n;
+    const row = Math.floor(i / n);
+    const x = pad + col * (cell + gap);
+    const y = 52 + row * (cell + gap);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(x, y, cell, cell);
+    if (picks[i]) {
+      const src = await getThumbSrc(picks[i].id);
+      if (src) {
+        await new Promise((res) => {
+          const im = new Image();
+          im.onload = () => {
+            const scale = Math.max(cell / im.width, cell / im.height);
+            const dw = im.width * scale;
+            const dh = im.height * scale;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(x, y, cell, cell);
+            ctx.clip();
+            ctx.drawImage(im, x + (cell - dw) / 2, y + (cell - dh) / 2, dw, dh);
+            ctx.restore();
+            res();
+          };
+          im.onerror = res;
+          im.src = src;
+        });
+      }
+    } else {
+      ctx.fillStyle = '#d8cbb8';
+      ctx.font = '14px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('空位', x + cell / 2, y + cell / 2);
+    }
+  }
+
+  ctx.fillStyle = '#4c433a';
+  ctx.font = 'bold 24px "PingFang SC", "Noto Sans SC", sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(caption, W / 2, H - 86);
+  ctx.fillStyle = '#7f7367';
+  ctx.font = '15px sans-serif';
+  ctx.fillText(`${getTodayStr()} · 每一日手账 Everyday Plog`, W / 2, H - 52);
+}
+
+$('btn-pc-render').addEventListener('click', renderPostcardCanvas);
+$('btn-pc-download').addEventListener('click', () => {
+  $('pc-canvas').toBlob((blob) => {
+    if (blob) downloadBlob(blob, `everyday-postcard-${getTodayStr()}.png`);
+  }, 'image/png');
+});
+
+function renderLab() {
+  renderStamps();
+  renderPromptBox();
+  renderPostcardCanvas();
+}
+
+/* ---------- Backup, Incremental, Chunked Export & Lightweight Archive ---------- */
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+    a.remove();
+  }, 1500);
+}
+
+async function buildPayloadForItems(items) {
+  const out = [];
+  for (const m of items) {
+    const img = await dbGetImage(m.id);
+    out.push({ meta: m, image: img });
+  }
+  return { app: 'everyday-plog', version: 1, exportedAt: Date.now(), items: out };
+}
+
+$('btn-export-inc').addEventListener('click', async () => {
+  const lastSync = Number(localStorage.getItem('everyday_last_backup_ts') || '0');
+  const changed = allMeta.filter((x) => (x.updatedAt || x.createdAt || 0) > lastSync);
+  if (!changed.length) { showToast('自上次备份以来没有新增或修改的照片'); return; }
+  const payload = await buildPayloadForItems(changed);
+  downloadBlob(new Blob([JSON.stringify(payload)], { type: 'application/json' }), `everyday-inc-${getTodayStr()}.json`);
+  localStorage.setItem('everyday_last_backup_ts', String(Date.now()));
+  $('backup-status-text').textContent = `刚刚完成增量备份（${changed.length} 张）`;
+  showToast(`已导出 ${changed.length} 张增量备份 ⚡`);
+});
+
+$('btn-export-chunk').addEventListener('click', async () => {
+  if (!allMeta.length) { showToast('暂无可导出的数据'); return; }
+  const CHUNK = 80;
+  const totalParts = Math.ceil(allMeta.length / CHUNK);
+  for (let p = 0; p < totalParts; p++) {
+    const slice = allMeta.slice(p * CHUNK, (p + 1) * CHUNK);
+    const payload = await buildPayloadForItems(slice);
+    downloadBlob(
+      new Blob([JSON.stringify(payload)], { type: 'application/json' }),
+      `everyday-part${p + 1}of${totalParts}-${getTodayStr()}.json`
+    );
+    await new Promise((r) => setTimeout(r, 400));
+  }
+  localStorage.setItem('everyday_last_backup_ts', String(Date.now()));
+  showToast(`已分 ${totalParts} 卷导出全部 ${allMeta.length} 张手账 📚`);
+});
+
+$('import-json-input').addEventListener('change', async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    const data = JSON.parse(text);
+    const list = Array.isArray(data.items) ? data.items : [];
+    let count = 0;
+    for (const row of list) {
+      if (!row?.meta?.id) continue;
+      await dbPutMeta(row.meta);
+      if (row.image) await dbPutImage(row.image);
+      const idx = allMeta.findIndex((x) => x.id === row.meta.id);
+      if (idx >= 0) allMeta[idx] = row.meta;
+      else allMeta.push(row.meta);
+      count++;
+    }
+    showToast(`成功恢复 ${count} 条手账记录 🎉`);
+    refreshAll();
+  } catch {
+    showToast('JSON 备份文件格式无效');
+  } finally {
+    e.target.value = '';
+  }
+});
+
+$('btn-run-archive').addEventListener('click', async () => {
+  const cutoff = Date.now() - 365 * 24 * 3600 * 1000;
+  const targets = allMeta.filter((x) => !x.fav && !x.archived && (x.createdAt || 0) < cutoff);
+  if (!targets.length) {
+    showToast('目前没有符合「1年前且未精选」的旧图需要归档');
+    return;
+  }
+  for (const m of targets) {
+    const rec = await dbGetImage(m.id);
+    if (rec && rec.thumb) {
+      await dbPutImage({ id: m.id, thumb: rec.thumb, full: rec.thumb });
+    }
+    m.archived = true;
+    m.updatedAt = Date.now();
+    await dbPutMeta(m);
+  }
+  showToast(`已轻量化归档 ${targets.length} 张旧图 🪶`);
+  refreshAll();
+});
+
+/* ---------- SHA-256 PIN Lock ---------- */
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+function updateLockUi() {
+  const hasPin = !!localStorage.getItem('everyday_pin_hash');
+  const btn = $('btn-lock-toggle');
+  btn.textContent = hasPin ? '🔒 点击锁定' : '🔓 未上锁';
+  btn.classList.toggle('locked', hasPin);
+}
+
+$('btn-lock-toggle').addEventListener('click', () => {
+  if (localStorage.getItem('everyday_pin_hash')) {
+    $('pin-overlay').classList.add('open');
+    $('pin-unlock-input').value = '';
+  } else {
+    openModal('modal-pin');
+  }
+});
+
+$('btn-pin-save').addEventListener('click', async () => {
+  const val = $('pin-new-input').value.trim();
+  if (!/^\d{4,6}$/.test(val)) { showToast('请输入 4~6 位数字密码'); return; }
+  localStorage.setItem('everyday_pin_hash', await sha256(val));
+  $('pin-new-input').value = '';
+  closeModal('modal-pin');
+  updateLockUi();
+  showToast('已启用隐私密码锁 🔒');
+});
+
+$('btn-pin-clear').addEventListener('click', () => {
+  localStorage.removeItem('everyday_pin_hash');
+  closeModal('modal-pin');
+  updateLockUi();
+  showToast('已移除隐私密码锁');
+});
+
+$('btn-pin-unlock').addEventListener('click', async () => {
+  const val = $('pin-unlock-input').value.trim();
+  const hash = await sha256(val);
+  if (hash === localStorage.getItem('everyday_pin_hash')) {
+    $('pin-overlay').classList.remove('open');
+  } else {
+    showToast('密码不正确');
+  }
+});
+
+/* ---------- Draggable Canelé Pudding FAB (with Position Persistence) ---------- */
+const fabWrap = $('fab-wrap');
+const fabBtn = $('fab-btn');
+const fabMenu = $('fab-menu');
+let dragState = null;
+
+function restoreFabPosition() {
+  try {
+    const saved = JSON.parse(localStorage.getItem('everyday_fab_pos') || 'null');
+    if (saved && typeof saved.left === 'number' && typeof saved.top === 'number') {
+      const left = Math.max(8, Math.min(window.innerWidth - 64, saved.left));
+      const top = Math.max(8, Math.min(window.innerHeight - 64, saved.top));
+      fabWrap.style.left = `${left}px`;
+      fabWrap.style.top = `${top}px`;
+      fabWrap.style.right = 'auto';
+    }
+  } catch {}
+}
+
+fabBtn.addEventListener('pointerdown', (e) => {
+  const rect = fabWrap.getBoundingClientRect();
+  dragState = {
+    startX: e.clientX,
+    startY: e.clientY,
+    origLeft: rect.left,
+    origTop: rect.top,
+    moved: false,
+  };
+  fabBtn.setPointerCapture(e.pointerId);
+});
+
+fabBtn.addEventListener('pointermove', (e) => {
+  if (!dragState) return;
+  const dx = e.clientX - dragState.startX;
+  const dy = e.clientY - dragState.startY;
+  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) dragState.moved = true;
+  if (!dragState.moved) return;
+  const left = Math.max(8, Math.min(window.innerWidth - 64, dragState.origLeft + dx));
+  const top = Math.max(8, Math.min(window.innerHeight - 64, dragState.origTop + dy));
+  fabWrap.style.left = `${left}px`;
+  fabWrap.style.top = `${top}px`;
+  fabWrap.style.right = 'auto';
+});
+
+fabBtn.addEventListener('pointerup', () => {
+  if (dragState) {
+    if (dragState.moved) {
+      const rect = fabWrap.getBoundingClientRect();
+      localStorage.setItem('everyday_fab_pos', JSON.stringify({ left: Math.round(rect.left), top: Math.round(rect.top) }));
+    } else {
+      fabMenu.classList.toggle('open');
+    }
+  }
+  dragState = null;
+});
+
+document.addEventListener('click', (e) => {
+  if (!fabWrap.contains(e.target)) fabMenu.classList.remove('open');
+});
+
+$('fab-upload').addEventListener('click', () => { fabMenu.classList.remove('open'); openUploadModal(); });
+$('fab-backup').addEventListener('click', () => { fabMenu.classList.remove('open'); openModal('modal-backup'); });
+$('fab-lock').addEventListener('click', () => { fabMenu.classList.remove('open'); openModal('modal-pin'); });
+
+/* ---------- Toolbar Events ---------- */
+$('search-input').addEventListener('input', (e) => {
+  searchQuery = e.target.value;
+  $('btn-search-clear').classList.toggle('show', !!searchQuery);
+  renderGallery();
+});
+$('btn-search-clear').addEventListener('click', () => {
+  searchQuery = '';
+  $('search-input').value = '';
+  $('btn-search-clear').classList.remove('show');
+  renderGallery();
+});
+
+document.querySelectorAll('.chip[data-filter]').forEach((ch) => {
+  ch.addEventListener('click', () => {
+    document.querySelectorAll('.chip[data-filter]').forEach((c) => c.classList.remove('active'));
+    ch.classList.add('active');
+    currentFilter = ch.dataset.filter;
+    renderGallery();
+  });
+});
+
+$('btn-gacha-pull').addEventListener('click', () => renderGacha(true));
+$('btn-refresh-throwback').addEventListener('click', renderThrowback);
+$('btn-empty-upload').addEventListener('click', () => openUploadModal());
+
+/* ---------- Refresh & Init ---------- */
+function refreshAll() {
+  renderStats();
+  renderThrowback();
+  renderGallery();
+  renderGacha(false);
+}
+
+async function init() {
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+  restoreFabPosition();
+  updateLockUi();
+  if (localStorage.getItem('everyday_pin_hash')) {
+    $('pin-overlay').classList.add('open');
+  }
+  allMeta = await dbGetAllMeta();
+  refreshAll();
+}
+
+init();
+</script>
+</body>
+</html>
